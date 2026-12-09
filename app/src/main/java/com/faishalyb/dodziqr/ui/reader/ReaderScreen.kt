@@ -8,6 +8,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,6 +76,11 @@ import com.faishalyb.dodziqr.data.jadwal.JadwalHarian
 import com.faishalyb.dodziqr.data.menitDariCalendar
 import com.faishalyb.dodziqr.data.punyaBacaanKhususShalat
 import com.faishalyb.dodziqr.data.tebakShalatTerakhir
+import com.faishalyb.dodziqr.ui.components.BentukKartu
+import com.faishalyb.dodziqr.ui.components.BentukSedang
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Check
 import com.faishalyb.dodziqr.ui.theme.ARABIC_SIZE_MAX
 import com.faishalyb.dodziqr.ui.theme.ARABIC_SIZE_MIN
 import com.faishalyb.dodziqr.ui.theme.ARABIC_SIZE_STEP
@@ -179,7 +189,7 @@ fun ReaderScreen(
                             k.catatanHtml?.let {
                                 Box(
                                     Modifier
-                                        .clip(RoundedCornerShape(16.dp))
+                                        .clip(BentukSedang)
                                         .background(MaterialTheme.colorScheme.surface),
                                 ) { CatatanBlock(it) }
                             }
@@ -226,23 +236,36 @@ private fun PilihShalat(terpilih: WaktuShalat?, onPilih: (WaktuShalat) -> Unit) 
             "Setelah shalat apa?",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
+            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
         )
+        // Kontrol segmen: kelima shalat selalu terlihat tanpa digeser.
         Row(
-            Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier
+                .fillMaxWidth()
+                .clip(BentukSedang)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, BentukSedang)
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             WaktuShalat.entries.forEach { w ->
-                FilterChip(
-                    selected = w == terpilih,
-                    onClick = { onPilih(w) },
-                    label = { Text(w.nama) },
-                    shape = RoundedCornerShape(12.dp),
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.primary,
-                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                    ),
-                )
+                val dipilih = w == terpilih
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 40.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (dipilih) MaterialTheme.colorScheme.primary else Color.Transparent)
+                        .selectable(selected = dipilih, onClick = { onPilih(w) }, role = Role.Tab),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        w.nama,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (dipilih) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                }
             }
         }
     }
@@ -261,13 +284,21 @@ private fun SelesaiCard(
             .navigationBarsPadding()
             .padding(16.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
+            .clip(BentukKartu)
             .background(MaterialTheme.colorScheme.primary)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("🤲", fontSize = 40.sp)
-        Spacer(Modifier.height(8.dp))
+        Box(
+            Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.onPrimary),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        }
+        Spacer(Modifier.height(16.dp))
         Text(
             "Alhamdulillah, selesai!",
             style = MaterialTheme.typography.titleLarge,
@@ -292,7 +323,7 @@ private fun SelesaiCard(
             Spacer(Modifier.width(8.dp))
             Button(
                 onClick = onKembali,
-                shape = RoundedCornerShape(16.dp),
+                shape = BentukSedang,
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.onPrimary,
                     contentColor = MaterialTheme.colorScheme.primary,

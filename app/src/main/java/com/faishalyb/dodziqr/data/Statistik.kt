@@ -57,7 +57,6 @@ data class Statistik(
 }
 
 data class Lencana(
-    val emoji: String,
     val judul: String,
     val syarat: String,
     val progres: Int,
@@ -67,11 +66,11 @@ data class Lencana(
 }
 
 fun Statistik.lencana(): List<Lencana> = listOf(
-    Lencana("🌱", "Langkah Pertama", "Selesaikan 1 sesi dzikir", totalSesi, 1),
-    Lencana("🔥", "Istiqamah 3 Hari", "Berdzikir 3 hari berturut-turut", runtunTerbaik, 3),
-    Lencana("📿", "Sepekan Penuh", "Berdzikir 7 hari berturut-turut", runtunTerbaik, 7),
-    Lencana("🕌", "Lima Waktu", "Dzikir setelah kelima shalat dalam sehari", if (pernahLimaShalatSehari) 1 else 0, 1),
-    Lencana("🌗", "Pagi & Petang", "Dzikir pagi dan petang di hari yang sama", if (pernahPagiPetangSehari) 1 else 0, 1),
-    Lencana("⭐", "30 Sesi", "Selesaikan 30 sesi dzikir", totalSesi, 30),
-    Lencana("🏆", "Sebulan Istiqamah", "Berdzikir 30 hari berturut-turut", runtunTerbaik, 30),
+    Lencana("Langkah Pertama", "Selesaikan 1 sesi dzikir", totalSesi, 1),
+    Lencana("Istiqamah 3 Hari", "Berdzikir 3 hari berturut-turut", runtunTerbaik, 3),
+    Lencana("Sepekan Penuh", "Berdzikir 7 hari berturut-turut", runtunTerbaik, 7),
+    Lencana("Lima Waktu", "Dzikir setelah kelima shalat dalam sehari", if (pernahLimaShalatSehari) 1 else 0, 1),
+    Lencana("Pagi & Petang", "Dzikir pagi dan petang di hari yang sama", if (pernahPagiPetangSehari) 1 else 0, 1),
+    Lencana("30 Sesi", "Selesaikan 30 sesi dzikir", totalSesi, 30),
+    Lencana("Sebulan Istiqamah", "Berdzikir 30 hari berturut-turut", runtunTerbaik, 30),
 )

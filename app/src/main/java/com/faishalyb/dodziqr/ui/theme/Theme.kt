@@ -68,30 +68,11 @@ private val DarkColors = darkColorScheme(
 @Immutable
 data class DzikirColors(
     val arabBackground: Color,
-    val warnBackground: Color,
-    val warnBorder: Color,
-    val categoryShalat: Color,
-    val categoryPagi: Color,
-    val categoryPetang: Color,
 )
 
-private val LightDzikirColors = DzikirColors(
-    arabBackground = ArabBackground,
-    warnBackground = WarnBackgroundLight,
-    warnBorder = WarnBorderLight,
-    categoryShalat = CategoryShalatLight,
-    categoryPagi = CategoryPagiLight,
-    categoryPetang = CategoryPetangLight,
-)
+private val LightDzikirColors = DzikirColors(arabBackground = ArabBackground)
 
-private val DarkDzikirColors = DzikirColors(
-    arabBackground = ArabBackgroundDark,
-    warnBackground = WarnBackgroundDark,
-    warnBorder = WarnBorderDark,
-    categoryShalat = CategoryShalatDark,
-    categoryPagi = CategoryPagiDark,
-    categoryPetang = CategoryPetangDark,
-)
+private val DarkDzikirColors = DzikirColors(arabBackground = ArabBackgroundDark)
 
 val LocalDzikirColors = staticCompositionLocalOf { LightDzikirColors }
 

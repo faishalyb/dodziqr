@@ -74,3 +74,6 @@ Kota otomatis: GPS (izin lokasi perkiraan) → Geocoder → `PencocokKota` ke da
 - Dukung mode gelap
 - Nuansa warna mengikuti dokumen sumber: hijau tua (`#1E6B52`) sebagai aksen, latar teks Arab hijau muda (`#F4F8F5`), badge emas (`#B07A1E`)
 - Bahasa antarmuka: Bahasa Indonesia
+- **Satu template** (`ui/components/Template.kt`): `KartuSorot` (hijau, maks. satu per layar) untuk info terpenting, `Kartu` putih bergaris tipis untuk isi lain, daftar = `Kartu(padding = 0.dp)` + `BarisKartu` + `PemisahBaris`, status = `Pil`. Jangan membuat gaya kartu baru per layar
+- Ikon sedikit dan satu warna: ikon garis di `ui/components/Ikon.kt` atau Material, selalu di-`tint` hijau/abu (emas hanya untuk lencana & jumlah bacaan). Jangan pakai emoji di UI
+- Angka (jam, hitungan) pakai `TextStyle.angka()` (tabular), bukan font monospace

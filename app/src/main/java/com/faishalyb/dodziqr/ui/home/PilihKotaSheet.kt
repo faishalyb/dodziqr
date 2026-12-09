@@ -38,6 +38,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.outlined.LocationOn
+import com.faishalyb.dodziqr.ui.components.BentukKartu
+import com.faishalyb.dodziqr.ui.components.BentukSedang
+import com.faishalyb.dodziqr.ui.components.IkonKotak
 import com.faishalyb.dodziqr.data.jadwal.JadwalRepository
 import com.faishalyb.dodziqr.data.jadwal.JadwalState
 import com.faishalyb.dodziqr.data.jadwal.KotaMyQuran
@@ -70,7 +76,6 @@ fun PilihKotaSheet(
             Text("Lokasi jadwal shalat", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(16.dp))
             Opsi(
-                emoji = "📍",
                 judul = "Gunakan lokasi otomatis",
                 keterangan = when {
                     !state.izinLokasi -> "Butuh izin lokasi perkiraan"
@@ -92,7 +97,7 @@ fun PilihKotaSheet(
                 placeholder = { Text("Cari kabupaten/kota…") },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = BentukSedang,
             )
             Spacer(Modifier.height(8.dp))
             Box(
@@ -117,7 +122,7 @@ fun PilihKotaSheet(
                                     }
                                     .padding(vertical = 12.dp, horizontal = 8.dp),
                             )
-                            HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     }
                 }
@@ -128,31 +133,27 @@ fun PilihKotaSheet(
 }
 
 @Composable
-private fun Opsi(emoji: String, judul: String, keterangan: String, terpilih: Boolean, onClick: () -> Unit) {
+private fun Opsi(judul: String, keterangan: String, terpilih: Boolean, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(
-                if (terpilih) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+            .clip(BentukKartu)
+            .border(
+                1.dp,
+                if (terpilih) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                BentukKartu,
             )
             .clickable(onClick = onClick)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surface),
-            contentAlignment = Alignment.Center,
-        ) { Text(emoji, fontSize = 20.sp) }
+        IkonKotak(Icons.Outlined.LocationOn)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(judul, style = MaterialTheme.typography.titleMedium)
             Text(keterangan, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (terpilih) Text("✓", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        if (terpilih) Icon(Icons.Filled.Check, contentDescription = "Dipakai", tint = MaterialTheme.colorScheme.primary)
     }
 }
 

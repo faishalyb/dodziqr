@@ -13,15 +13,13 @@ import java.util.Locale
  */
 enum class WaktuHari(
     val nama: String,
-    val emoji: String,
     val rentang: String,
-    val ajakan: String,
     val saran: Kategori,
 ) {
-    PAGI("Pagi", "🌅", "04.00 – 10.59", "Saatnya membaca dzikir pagi", Kategori.PAGI),
-    SIANG("Siang", "☀️", "11.00 – 14.59", "Jangan lupa dzikir setelah shalat", Kategori.SETELAH_SHALAT),
-    PETANG("Petang", "🌇", "15.00 – 17.59", "Saatnya membaca dzikir petang", Kategori.PETANG),
-    MALAM("Malam", "🌙", "18.00 – 03.59", "Jangan lupa dzikir setelah shalat", Kategori.SETELAH_SHALAT);
+    PAGI("Pagi", "04.00 – 10.59", Kategori.PAGI),
+    SIANG("Siang", "11.00 – 14.59", Kategori.SETELAH_SHALAT),
+    PETANG("Petang", "15.00 – 17.59", Kategori.PETANG),
+    MALAM("Malam", "18.00 – 03.59", Kategori.SETELAH_SHALAT);
 
     companion object {
         fun dariJam(jam: Int): WaktuHari = when (jam) {

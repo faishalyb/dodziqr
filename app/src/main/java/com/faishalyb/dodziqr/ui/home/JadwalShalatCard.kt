@@ -6,16 +6,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -27,7 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.faishalyb.dodziqr.data.WaktuShalat
@@ -36,6 +35,9 @@ import com.faishalyb.dodziqr.data.jadwal.JadwalState
 import com.faishalyb.dodziqr.data.jadwal.SumberJadwal
 import com.faishalyb.dodziqr.data.jadwal.formatMenit
 import com.faishalyb.dodziqr.data.jadwal.shalatBerikut
+import com.faishalyb.dodziqr.ui.components.BentukSedang
+import com.faishalyb.dodziqr.ui.components.Kartu
+import com.faishalyb.dodziqr.ui.theme.angka
 
 @Composable
 fun JadwalShalatCard(
@@ -44,20 +46,20 @@ fun JadwalShalatCard(
     onMintaIzinLokasi: () -> Unit,
     onPilihKota: () -> Unit,
 ) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .padding(16.dp),
-    ) {
+    val info = state.info
+    // Setelah Isya, yang relevan adalah jadwal besok.
+    val tampilBesok = info != null && info.besok != null && info.shalatBerikut(menitSekarang).menit >= 24 * 60
+    Kartu {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Jadwal shalat", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            LokasiChip(state, onPilihKota)
+            Text(
+                if (tampilBesok) "Jadwal shalat besok" else "Jadwal shalat",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f),
+            )
+            TombolLokasi(state, onPilihKota)
         }
-        val info = state.info
         when {
-            info != null -> IsiJadwal(info, menitSekarang)
+            info != null -> IsiJadwal(info, menitSekarang, tampilBesok)
             state.memuat -> {
                 Spacer(Modifier.height(16.dp))
                 Text(
@@ -72,105 +74,59 @@ fun JadwalShalatCard(
 }
 
 @Composable
-private fun LokasiChip(state: JadwalState, onClick: () -> Unit) {
+private fun TombolLokasi(state: JadwalState, onClick: () -> Unit) {
+    val warna = MaterialTheme.colorScheme.primary
     Row(
         Modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.primaryContainer)
+            .clip(BentukSedang)
             .clickable(onClick = onClick, onClickLabel = "Ubah lokasi jadwal")
             .heightIn(min = 40.dp)
-            .padding(start = 12.dp, end = 8.dp),
+            .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (state.memuat) {
-            CircularProgressIndicator(Modifier.size(12.dp), strokeWidth = 2.dp)
-            Spacer(Modifier.width(8.dp))
+            CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = warna)
+        } else {
+            Icon(Icons.Outlined.LocationOn, contentDescription = null, tint = warna, modifier = Modifier.size(16.dp))
         }
+        Spacer(Modifier.width(4.dp))
         Text(
-            "📍 " + (state.info?.lokasi ?: if (state.info != null) "Lokasimu" else "Atur lokasi"),
+            state.info?.lokasi ?: if (state.info != null) "Lokasimu" else "Atur lokasi",
             style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = warna,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.widthIn(max = 160.dp),
         )
-        Icon(
-            Icons.Filled.KeyboardArrowDown,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-            modifier = Modifier.size(20.dp),
-        )
+        Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = warna, modifier = Modifier.size(16.dp))
     }
 }
 
 @Composable
-private fun IsiJadwal(info: JadwalInfo, menitSekarang: Int) {
+private fun IsiJadwal(info: JadwalInfo, menitSekarang: Int, tampilBesok: Boolean) {
     val berikut = info.shalatBerikut(menitSekarang)
-    Spacer(Modifier.height(16.dp))
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                "Berikutnya",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                "${berikut.shalat.nama}  ${formatMenit(berikut.menit)}",
-                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = FontFamily.Monospace),
-                color = MaterialTheme.colorScheme.primary,
-            )
-        }
-        Text(
-            sisa(berikut.sisaMenit),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
-            modifier = Modifier
-                .clip(RoundedCornerShape(8.dp))
-                .background(MaterialTheme.colorScheme.tertiaryContainer)
-                .padding(horizontal = 8.dp, vertical = 4.dp),
-        )
-    }
-    Spacer(Modifier.height(16.dp))
-    val j = info.hariIni
-    val berikutHariIni = berikut.menit < 24 * 60
-    fun aktif(w: WaktuShalat) = berikutHariIni && berikut.shalat == w
-    val baris = listOf(
-        Triple("Subuh", j.subuh, aktif(WaktuShalat.SHUBUH)),
-        Triple("Terbit", j.terbit, false),
-        Triple("Dzuhur", j.dzuhur, aktif(WaktuShalat.DZUHUR)),
-        Triple("Ashar", j.ashar, aktif(WaktuShalat.ASHAR)),
-        Triple("Maghrib", j.maghrib, aktif(WaktuShalat.MAGHRIB)),
-        Triple("Isya", j.isya, aktif(WaktuShalat.ISYA)),
+    val j = if (tampilBesok) info.besok!! else info.hariIni
+    fun aktif(w: WaktuShalat) = berikut.shalat == w
+    fun lewat(m: Int) = !tampilBesok && m <= menitSekarang
+    fun sel(w: WaktuShalat) = j.waktu(w).let { Sel(w.nama, it, aktif(w), lewat(it) && !aktif(w)) }
+    val sel = listOf(
+        sel(WaktuShalat.SHUBUH),
+        Sel("Terbit", j.terbit, false, lewat(j.terbit)),
+        sel(WaktuShalat.DZUHUR),
+        sel(WaktuShalat.ASHAR),
+        sel(WaktuShalat.MAGHRIB),
+        sel(WaktuShalat.ISYA),
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        baris.forEach { (nama, m, aktif) ->
-            val lewat = m <= menitSekarang
-            Column(
-                Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(
-                        if (aktif) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
-                    )
-                    .padding(vertical = 8.dp)
-                    .alpha(if (lewat && !aktif) 0.55f else 1f),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    nama,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                )
-                Text(
-                    formatMenit(m),
-                    style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
-                    color = if (aktif) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-                )
+    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(4.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        sel.chunked(3).forEach { baris ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                baris.forEach { SelJadwal(it, Modifier.weight(1f)) }
             }
         }
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(16.dp))
     Text(
         when (info.sumber) {
             SumberJadwal.KEMENAG -> "Jadwal Kemenag RI · via MyQuran"
@@ -181,13 +137,24 @@ private fun IsiJadwal(info: JadwalInfo, menitSekarang: Int) {
     )
 }
 
-private fun sisa(menit: Int): String {
-    val j = menit / 60
-    val m = menit % 60
-    return when {
-        j == 0 -> "$m menit lagi"
-        m == 0 -> "$j jam lagi"
-        else -> "$j jam $m menit lagi"
+private data class Sel(val nama: String, val menit: Int, val aktif: Boolean, val lewat: Boolean)
+
+/** Shalat berikutnya berwarna aksen; waktu yang sudah lewat dipudarkan. */
+@Composable
+private fun SelJadwal(sel: Sel, modifier: Modifier) {
+    val c = MaterialTheme.colorScheme
+    Column(modifier.alpha(if (sel.lewat) 0.4f else 1f)) {
+        Text(
+            sel.nama,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (sel.aktif) c.primary else c.onSurfaceVariant,
+            maxLines = 1,
+        )
+        Text(
+            formatMenit(sel.menit),
+            style = MaterialTheme.typography.titleLarge.angka(),
+            color = if (sel.aktif) c.primary else c.onSurface,
+        )
     }
 }
 
@@ -206,8 +173,8 @@ private fun KosongJadwal(izinLokasi: Boolean, onMintaIzinLokasi: () -> Unit, onP
     Spacer(Modifier.height(16.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!izinLokasi) {
-            Button(onClick = onMintaIzinLokasi, shape = RoundedCornerShape(16.dp)) { Text("Gunakan lokasi") }
+            Button(onClick = onMintaIzinLokasi, shape = BentukSedang) { Text("Gunakan lokasi") }
         }
-        OutlinedButton(onClick = onPilihKota, shape = RoundedCornerShape(16.dp)) { Text("Pilih kota") }
+        OutlinedButton(onClick = onPilihKota, shape = BentukSedang) { Text("Pilih kota") }
     }
 }

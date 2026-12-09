@@ -4,12 +4,10 @@ package com.faishalyb.dodziqr.data
 enum class Kategori(
     val id: String,
     val judul: String,
-    val deskripsi: String,
-    val emoji: String,
 ) {
-    SETELAH_SHALAT("setelah-shalat", "Setelah Shalat", "Dzikir sesudah shalat fardhu", "🕌"),
-    PAGI("pagi", "Dzikir Pagi", "Dibaca di waktu pagi", "🌅"),
-    PETANG("petang", "Dzikir Petang", "Dibaca di waktu petang", "🌇");
+    SETELAH_SHALAT("setelah-shalat", "Setelah Shalat"),
+    PAGI("pagi", "Dzikir Pagi"),
+    PETANG("petang", "Dzikir Petang");
 
     val assetPath: String get() = "dzikir/$id.json"
 

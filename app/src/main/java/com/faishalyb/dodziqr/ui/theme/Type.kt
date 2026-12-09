@@ -21,6 +21,9 @@ const val ARABIC_SIZE_MIN = 20
 const val ARABIC_SIZE_MAX = 40
 const val ARABIC_SIZE_STEP = 2
 
+/** Angka dengan lebar seragam (jam, hitungan) tanpa mengganti font. */
+fun TextStyle.angka(): TextStyle = copy(fontFeatureSettings = "tnum")
+
 // Skala tipografi dibatasi: 4 ukuran utama (32 / 20 / 16 / 13) dan 2 bobot.
 val Typography = Typography(
     displaySmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 32.sp, lineHeight = 40.sp),

@@ -1,8 +1,6 @@
 package com.faishalyb.dodziqr.ui.home
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,14 +9,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -31,12 +27,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.faishalyb.dodziqr.data.DzikirDokumen
 import com.faishalyb.dodziqr.data.DzikirRepository
 import com.faishalyb.dodziqr.data.Kategori
@@ -45,17 +37,30 @@ import com.faishalyb.dodziqr.data.WaktuHari
 import com.faishalyb.dodziqr.data.WaktuShalat
 import com.faishalyb.dodziqr.data.formatJam
 import com.faishalyb.dodziqr.data.formatTanggal
+import com.faishalyb.dodziqr.data.jadwal.JadwalInfo
 import com.faishalyb.dodziqr.data.jadwal.JadwalState
-import com.faishalyb.dodziqr.data.jadwal.SumberJadwal
-import com.faishalyb.dodziqr.data.menitDariCalendar
-import com.faishalyb.dodziqr.data.rentang
+import com.faishalyb.dodziqr.data.jadwal.formatMenit
+import com.faishalyb.dodziqr.data.jadwal.shalatBerikut
 import com.faishalyb.dodziqr.data.jumlahDzikir
 import com.faishalyb.dodziqr.data.jumlahSurah
+import com.faishalyb.dodziqr.data.menitDariCalendar
+import com.faishalyb.dodziqr.data.rentang
 import com.faishalyb.dodziqr.data.tanggalKey
-import com.faishalyb.dodziqr.ui.components.LogoPlaceholder
+import com.faishalyb.dodziqr.ui.components.BarisKartu
+import com.faishalyb.dodziqr.ui.components.BentukKecil
+import com.faishalyb.dodziqr.ui.components.BentukSedang
+import com.faishalyb.dodziqr.ui.components.IkonKotak
+import com.faishalyb.dodziqr.ui.components.JarakLayar
+import com.faishalyb.dodziqr.ui.components.JudulBagian
+import com.faishalyb.dodziqr.ui.components.Kartu
+import com.faishalyb.dodziqr.ui.components.KartuSorot
+import com.faishalyb.dodziqr.ui.components.Nada
+import com.faishalyb.dodziqr.ui.components.PemisahBaris
+import com.faishalyb.dodziqr.ui.components.Pil
+import com.faishalyb.dodziqr.ui.components.ikon
 import com.faishalyb.dodziqr.ui.components.rememberSekarang
-import com.faishalyb.dodziqr.ui.theme.DzikirGreen
-import com.faishalyb.dodziqr.ui.theme.DzikirTheme
+import com.faishalyb.dodziqr.ui.components.warnaSorot
+import com.faishalyb.dodziqr.ui.theme.angka
 
 @Composable
 fun HomeScreen(
@@ -80,20 +85,16 @@ fun HomeScreen(
 
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        contentPadding = PaddingValues(start = JarakLayar, end = JarakLayar, top = 24.dp, bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(JarakLayar),
     ) {
         item { Header(formatTanggal(sekarang.time)) }
         item {
-            WaktuCard(
+            SorotWaktu(
                 waktu = waktu,
+                info = info,
+                menit = menit,
                 jam = formatJam(sekarang.time),
-                rentang = waktu.rentang(info?.hariIni),
-                sumber = when (info?.sumber) {
-                    SumberJadwal.KEMENAG -> "Periode mengikuti jadwal shalat ${info.lokasi ?: "setempat"}."
-                    SumberJadwal.HITUNGAN -> "Periode mengikuti jadwal shalat yang dihitung dari lokasimu."
-                    null -> "Perkiraan berdasarkan jam. Atur lokasi agar mengikuti jadwal shalat."
-                },
                 saranTersedia = dokumen[waktu.saran] != null,
                 onBaca = { onBaca(waktu.saran) },
             )
@@ -106,22 +107,19 @@ fun HomeScreen(
                 onPilihKota = onPilihKota,
             )
         }
+        item { JudulBagian("Bacaan") }
         item {
-            Text(
-                "Pilih bacaan",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(top = 16.dp, bottom = 0.dp),
-            )
-        }
-        Kategori.entries.forEach { kategori ->
-            item(key = kategori.id) {
-                KategoriCard(
-                    kategori = kategori,
-                    dokumen = dokumen[kategori],
-                    sesiHariIni = sesiHariIni.filter { it.kategori == kategori },
-                    disarankan = kategori == waktu.saran,
-                    onClick = { onBaca(kategori) },
-                )
+            Kartu(padding = 0.dp) {
+                Kategori.entries.forEachIndexed { i, kategori ->
+                    if (i > 0) PemisahBaris()
+                    KategoriBaris(
+                        kategori = kategori,
+                        dokumen = dokumen[kategori],
+                        sesiHariIni = sesiHariIni.filter { it.kategori == kategori },
+                        disarankan = kategori == waktu.saran,
+                        onClick = { onBaca(kategori) },
+                    )
+                }
             }
         }
     }
@@ -129,115 +127,113 @@ fun HomeScreen(
 
 @Composable
 private fun Header(tanggal: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                "Assalamu’alaikum",
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-            Text(
-                tanggal,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        LogoPlaceholder(size = 40.dp, tile = DzikirGreen, star = Color.White)
+    Column(Modifier.fillMaxWidth()) {
+        Text(
+            tanggal,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            "Assalamu’alaikum",
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
     }
 }
 
+/** Kartu utama Beranda: periode sekarang, shalat berikutnya, dan bacaan yang disarankan. */
 @Composable
-private fun WaktuCard(
+private fun SorotWaktu(
     waktu: WaktuHari,
+    info: JadwalInfo?,
+    menit: Int,
     jam: String,
-    rentang: String,
-    sumber: String,
     saranTersedia: Boolean,
     onBaca: () -> Unit,
 ) {
-    val gradient = Brush.linearGradient(listOf(DzikirGreen, Color(0xFF155240)))
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(gradient)
-            .padding(24.dp),
-    ) {
+    val sorot = warnaSorot()
+    val onPrimary = sorot.isi
+    KartuSorot {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    "Waktu ${waktu.nama}",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Color.White.copy(alpha = 0.8f),
-                )
-                Text(
-                    jam,
-                    style = MaterialTheme.typography.displaySmall.copy(fontFamily = FontFamily.Monospace, fontSize = 40.sp),
-                    color = Color.White,
-                )
-                Text(rentang, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
-            }
-            Box(
-                Modifier
-                    .size(64.dp)
-                    .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.12f)),
-                contentAlignment = Alignment.Center,
-            ) { Text(waktu.emoji, fontSize = 32.sp) }
+            Icon(waktu.ikon(), contentDescription = null, tint = onPrimary.copy(alpha = 0.8f), modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                buildString {
+                    append("Waktu ${waktu.nama}")
+                    info?.lokasi?.let { append(" · $it") }
+                },
+                style = MaterialTheme.typography.labelMedium,
+                color = onPrimary.copy(alpha = 0.8f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         Spacer(Modifier.height(16.dp))
-        PeriodeTimeline(waktu)
-        Spacer(Modifier.height(16.dp))
-        Text(waktu.ajakan, style = MaterialTheme.typography.bodyMedium, color = Color.White)
-        Spacer(Modifier.height(16.dp))
+        if (info != null) {
+            val berikut = info.shalatBerikut(menit)
+            Text(
+                "${berikut.shalat.nama} ${formatMenit(berikut.menit)}",
+                style = MaterialTheme.typography.displaySmall.angka(),
+                color = onPrimary,
+            )
+            Text(
+                buildString {
+                    if (berikut.menit >= 24 * 60) append("Besok · ")
+                    append("${sisa(berikut.sisaMenit)} lagi")
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = onPrimary.copy(alpha = 0.8f),
+            )
+        } else {
+            Text(jam, style = MaterialTheme.typography.displaySmall.angka(), color = onPrimary)
+            Text(
+                "Perkiraan ${waktu.rentang(null)} · atur lokasi untuk jadwal shalat",
+                style = MaterialTheme.typography.bodySmall,
+                color = onPrimary.copy(alpha = 0.8f),
+            )
+        }
+        Spacer(Modifier.height(24.dp))
+        PeriodeBar(waktu)
+        Spacer(Modifier.height(24.dp))
         Button(
             onClick = onBaca,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color.White,
-                contentColor = DzikirGreen,
+                containerColor = sorot.tombol,
+                contentColor = sorot.isiTombol,
             ),
-            shape = RoundedCornerShape(16.dp),
+            shape = BentukSedang,
         ) {
             Text(
-                if (saranTersedia) "Baca ${waktu.saran.judul}" else "${waktu.saran.judul} · segera hadir",
+                if (saranTersedia) "Baca ${waktu.saran.judul}" else "${waktu.saran.judul} segera hadir",
                 style = MaterialTheme.typography.labelLarge,
             )
         }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            sumber,
-            style = MaterialTheme.typography.bodySmall,
-            color = Color.White.copy(alpha = 0.6f),
-        )
     }
 }
 
+/** Empat periode hari dalam satu garis; periode aktif paling terang. */
 @Composable
-private fun PeriodeTimeline(aktif: WaktuHari) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+private fun PeriodeBar(aktif: WaktuHari) {
+    val onPrimary = warnaSorot().isi
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         WaktuHari.entries.forEach { w ->
-            val selected = w == aktif
-            Column(
-                Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(if (selected) Color.White.copy(alpha = 0.2f) else Color.Transparent)
-                    .border(
-                        1.dp,
-                        Color.White.copy(alpha = if (selected) 0.4f else 0.12f),
-                        RoundedCornerShape(12.dp),
-                    )
-                    .padding(vertical = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(w.emoji, fontSize = 16.sp)
+            val ini = w == aktif
+            Column(Modifier.weight(1f)) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(4.dp)
+                        .clip(BentukKecil)
+                        .background(onPrimary.copy(alpha = if (ini) 1f else 0.25f)),
+                )
+                Spacer(Modifier.height(8.dp))
                 Text(
                     w.nama,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color.White.copy(alpha = if (selected) 1f else 0.7f),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = onPrimary.copy(alpha = if (ini) 1f else 0.6f),
                 )
             }
         }
@@ -245,57 +241,56 @@ private fun PeriodeTimeline(aktif: WaktuHari) {
 }
 
 @Composable
-private fun KategoriCard(
+private fun KategoriBaris(
     kategori: Kategori,
     dokumen: DzikirDokumen?,
     sesiHariIni: List<Sesi>,
     disarankan: Boolean,
     onClick: () -> Unit,
 ) {
-    val colors = DzikirTheme.colors
-    val bg = when (kategori) {
-        Kategori.SETELAH_SHALAT -> colors.categoryShalat
-        Kategori.PAGI -> colors.categoryPagi
-        Kategori.PETANG -> colors.categoryPetang
-    }
     val tersedia = dokumen != null
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(bg)
-            .then(
-                if (disarankan) {
-                    Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f), RoundedCornerShape(24.dp))
-                } else Modifier,
-            )
-            .clickable(onClick = onClick)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.surface),
-            contentAlignment = Alignment.Center,
-        ) { Text(kategori.emoji, fontSize = 28.sp) }
+    val shalatSelesai = sesiHariIni.mapNotNull { it.shalat }.toSet().size
+    val tuntas = when {
+        !tersedia -> false
+        kategori == Kategori.SETELAH_SHALAT -> shalatSelesai >= WaktuShalat.entries.size
+        else -> sesiHariIni.isNotEmpty()
+    }
+    val keterangan = when {
+        dokumen == null -> "Segera hadir"
+        kategori == Kategori.SETELAH_SHALAT ->
+            "${ringkasan(dokumen)} · $shalatSelesai/${WaktuShalat.entries.size} shalat hari ini"
+        sesiHariIni.isNotEmpty() -> "${ringkasan(dokumen)} · sudah dibaca hari ini"
+        else -> "${ringkasan(dokumen)} · belum dibaca hari ini"
+    }
+    val warnaTeks = MaterialTheme.colorScheme.onSurface.copy(alpha = if (tersedia) 1f else 0.5f)
+
+    BarisKartu(onClick = onClick) {
+        IkonKotak(kategori.ikon(), redup = !tersedia)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(kategori.judul, style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(kategori.judul, style = MaterialTheme.typography.titleMedium, color = warnaTeks)
+                if (disarankan && tersedia && !tuntas) {
+                    Spacer(Modifier.width(8.dp))
+                    Pil("Sekarang", nada = Nada.AKSEN)
+                }
+            }
             Text(
-                if (dokumen != null) ringkasan(dokumen) else kategori.deskripsi,
+                keterangan,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(8.dp))
-            StatusChip(kategori, tersedia, sesiHariIni)
         }
-        Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (tersedia) 1f else 0.4f),
-        )
+        Spacer(Modifier.width(8.dp))
+        if (tuntas) {
+            Icon(Icons.Filled.Check, contentDescription = "Selesai hari ini", tint = MaterialTheme.colorScheme.primary)
+        } else {
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (tersedia) 1f else 0.4f),
+            )
+        }
     }
 }
 
@@ -304,41 +299,13 @@ private fun ringkasan(d: DzikirDokumen): String = buildList {
     if (d.jumlahSurah > 0) add("${d.jumlahSurah} surah")
 }.joinToString(" · ")
 
-@Composable
-private fun StatusChip(kategori: Kategori, tersedia: Boolean, sesiHariIni: List<Sesi>) {
-    val (teks, container, content) = when {
-        !tersedia -> Triple(
-            "Segera hadir",
-            MaterialTheme.colorScheme.surface,
-            MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        kategori == Kategori.SETELAH_SHALAT -> {
-            val selesai = sesiHariIni.mapNotNull { it.shalat }.toSet().size
-            Triple(
-                "$selesai/${WaktuShalat.entries.size} shalat hari ini",
-                if (selesai > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-                if (selesai > 0) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        sesiHariIni.isNotEmpty() -> Triple(
-            "✓ Sudah dibaca hari ini",
-            MaterialTheme.colorScheme.primary,
-            MaterialTheme.colorScheme.onPrimary,
-        )
-        else -> Triple(
-            "Belum dibaca hari ini",
-            MaterialTheme.colorScheme.surface,
-            MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+/** "2 jam 5 menit", "40 menit", "1 jam". */
+internal fun sisa(menit: Int): String {
+    val j = menit / 60
+    val m = menit % 60
+    return when {
+        j == 0 -> "$m menit"
+        m == 0 -> "$j jam"
+        else -> "$j jam $m menit"
     }
-    Text(
-        teks,
-        style = MaterialTheme.typography.labelSmall,
-        color = content,
-        fontWeight = FontWeight.SemiBold,
-        modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(container)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-    )
 }

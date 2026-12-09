@@ -55,7 +55,13 @@ import com.faishalyb.dodziqr.data.WaktuShalat
 import com.faishalyb.dodziqr.data.hitungan
 import com.faishalyb.dodziqr.ui.components.ArabicText
 import com.faishalyb.dodziqr.ui.components.HtmlText
+import com.faishalyb.dodziqr.ui.components.BentukSedang
+import com.faishalyb.dodziqr.ui.components.Kartu
+import com.faishalyb.dodziqr.ui.components.Nada
+import com.faishalyb.dodziqr.ui.components.Pil
 import com.faishalyb.dodziqr.ui.theme.DzikirTheme
+import com.faishalyb.dodziqr.ui.theme.angka
+import androidx.compose.material.icons.filled.Check
 
 /** State penghitung untuk satu sesi baca. */
 class Penghitung(
@@ -80,33 +86,27 @@ fun DzikirItemCard(
     penghitung: Penghitung,
 ) {
     val berlaku = item.berlakuUntuk(shalat)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .padding(16.dp),
-    ) {
+    Kartu(padding = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier
                     .size(32.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary),
+                    .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     item.nomor.toString(),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    style = MaterialTheme.typography.labelMedium.angka(),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
             if (item.label != null) {
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(12.dp))
                 Text(
-                    item.label.uppercase(),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    item.label,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -156,7 +156,7 @@ private fun ArabBox(text: String, ukuranArab: Int, onTap: () -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(BentukSedang)
             .background(DzikirTheme.colors.arabBackground)
             .clickable(onClick = onTap)
             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -169,19 +169,13 @@ private fun ArabBox(text: String, ukuranArab: Int, onTap: () -> Unit) {
 fun SurahCard(surah: Surah, index: Int, ukuranArab: Int, penghitung: Penghitung) {
     val h = surah.hitungan(index)
     val haptic = LocalHapticFeedback.current
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .padding(16.dp),
-    ) {
-        Text(surah.judul, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+    Kartu(padding = 16.dp) {
+        Text(surah.judul, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(12.dp))
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(BentukSedang)
                 .background(DzikirTheme.colors.arabBackground)
                 .clickable { if (penghitung.tambah(h)) haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
                 .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -219,23 +213,14 @@ private fun CounterRow(keterangan: String?, h: Hitungan, penghitung: Penghitung,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         if (keterangan != null) {
-            Text(
-                keterangan,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onTertiary,
-                modifier = Modifier
-                    .weight(1f, fill = false)
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(MaterialTheme.colorScheme.tertiary)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-            )
+            Pil(keterangan, Modifier.weight(1f, fill = false), nada = Nada.EMAS)
         }
         Spacer(Modifier.width(8.dp))
         Row(
             Modifier
                 .scale(scale)
                 .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(24.dp))
+                .clip(BentukSedang)
                 .background(
                     if (selesai) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
                 )
@@ -259,14 +244,18 @@ private fun CounterRow(keterangan: String?, h: Hitungan, penghitung: Penghitung,
         ) {
             val warna = if (selesai) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer
             if (!adaJumlah || h.target == 1) {
+                if (selesai) {
+                    Icon(Icons.Filled.Check, contentDescription = null, tint = warna, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(8.dp))
+                }
                 Text(
-                    if (selesai) "✓  Sudah dibaca" else "Tandai dibaca",
+                    if (selesai) "Sudah dibaca" else "Tandai dibaca",
                     style = MaterialTheme.typography.labelLarge,
                     color = warna,
                 )
             } else {
                 if (selesai) {
-                    Text("✓", style = MaterialTheme.typography.labelLarge, color = warna)
+                    Icon(Icons.Filled.Check, contentDescription = null, tint = warna, modifier = Modifier.size(20.dp))
                 } else {
                     CircularProgressIndicator(
                         progress = { nilai.toFloat() / h.target },
@@ -280,7 +269,7 @@ private fun CounterRow(keterangan: String?, h: Hitungan, penghitung: Penghitung,
                 Spacer(Modifier.width(12.dp))
                 Text(
                     "$nilai / ${h.target}",
-                    style = MaterialTheme.typography.labelLarge.copy(fontFamily = FontFamily.Monospace),
+                    style = MaterialTheme.typography.labelLarge.angka(),
                     color = warna,
                 )
             }
@@ -295,8 +284,8 @@ fun CatatanBlock(html: String, judul: String = "Takhrij & keterangan") {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
+            .clip(BentukSedang)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, BentukSedang)
             .clickable { terbuka = !terbuka }
             .padding(12.dp)
             .animateContentSize(),
@@ -327,17 +316,14 @@ fun CatatanBlock(html: String, judul: String = "Takhrij & keterangan") {
 
 @Composable
 fun PenjelasanCard(p: Penjelasan, ukuranArab: Int) {
-    val colors = DzikirTheme.colors
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(colors.warnBackground)
-            .border(1.dp, colors.warnBorder, RoundedCornerShape(16.dp))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Kartu(padding = 16.dp) {
+        Text(
+            "Keterangan",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.tertiary,
+        )
         p.segmen.forEach { s ->
+            Spacer(Modifier.height(8.dp))
             when (s) {
                 is Segmen.Teks -> HtmlText(s.html, style = MaterialTheme.typography.bodySmall)
                 // Teks Arab di penjelasan sedikit lebih kecil dari bacaan utama.
