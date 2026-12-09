@@ -33,7 +33,7 @@ Struktur tiap bacaan di dokumen (gunakan sebagai model data):
 - AGP 9.0.1, Kotlin 2.0.21, Compose BOM 2025.07.00
 - `minSdk` 24, `targetSdk`/`compileSdk` 36, Java 11
 - Versi dependensi dikelola di `gradle/libs.versions.toml` — tambahkan dependensi lewat version catalog, bukan hard-code di `build.gradle.kts`
-- Package saat ini masih bawaan template: `com.example.myapplication` (perlu diganti sebelum rilis)
+- Package / applicationId: `com.faishalyb.dodziqr`
 
 ## Perintah
 
@@ -58,7 +58,7 @@ Aplikasi membaca konten dari `app/src/main/assets/dzikir/*.json`, **bukan** dari
 
 ## Panduan UI
 
-- Gunakan font Arab yang mendukung harakat dengan baik; ukuran teks Arab harus bisa diperbesar oleh pengguna
+- Font Arab: **Scheherazade New** (SIL, lisensi OFL) di `app/src/main/assets/fonts/` — selalu tampilkan teks Arab lewat komponen `ArabicText` agar font ini terpakai; ukuran teks Arab bisa diperbesar oleh pengguna
 - Teks Arab selalu `TextDirection.Rtl` dan rata kanan; terjemahan LTR
 - Dukung mode gelap
 - Nuansa warna mengikuti dokumen sumber: hijau tua (`#1E6B52`) sebagai aksen, latar teks Arab hijau muda (`#F4F8F5`), badge emas (`#B07A1E`)
