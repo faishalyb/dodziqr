@@ -67,6 +67,8 @@ import com.faishalyb.dodziqr.data.ProgressRepository
 import com.faishalyb.dodziqr.data.SurahGroup
 import com.faishalyb.dodziqr.data.WaktuShalat
 import com.faishalyb.dodziqr.data.hitunganUntuk
+import com.faishalyb.dodziqr.data.jadwal.JadwalHarian
+import com.faishalyb.dodziqr.data.menitDariCalendar
 import com.faishalyb.dodziqr.data.punyaBacaanKhususShalat
 import com.faishalyb.dodziqr.data.tebakShalatTerakhir
 import com.faishalyb.dodziqr.ui.theme.ARABIC_SIZE_MAX
@@ -88,6 +90,7 @@ private val CountsSaver = listSaver<SnapshotStateMap<String, Int>, Any>(
 fun ReaderScreen(
     kategori: Kategori,
     dokumen: DzikirDokumen,
+    jadwal: JadwalHarian?,
     progressRepository: ProgressRepository,
     onBack: () -> Unit,
 ) {
@@ -97,7 +100,7 @@ fun ReaderScreen(
 
     val pilihShalat = kategori == Kategori.SETELAH_SHALAT
     var shalatId by rememberSaveable {
-        mutableStateOf(tebakShalatTerakhir(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)).id)
+        mutableStateOf(tebakShalatTerakhir(jadwal, menitDariCalendar(Calendar.getInstance())).id)
     }
     val shalat = if (pilihShalat) WaktuShalat.fromId(shalatId) else null
 

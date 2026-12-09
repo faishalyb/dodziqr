@@ -1,5 +1,7 @@
 package com.faishalyb.dodziqr.data
 
+import com.faishalyb.dodziqr.data.jadwal.JadwalHarian
+import com.faishalyb.dodziqr.data.jadwal.formatMenit
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -28,8 +30,42 @@ enum class WaktuHari(
             in 15..17 -> PETANG
             else -> MALAM
         }
+
+        /**
+         * Periode berdasarkan jadwal shalat: Pagi = Subuh–Dzuhur, Siang = Dzuhur–Ashar,
+         * Petang = Ashar–Maghrib, Malam = Maghrib–Subuh. Tanpa jadwal, pakai perkiraan jam.
+         */
+        fun dari(jadwal: JadwalHarian?, menit: Int): WaktuHari = when {
+            jadwal == null -> dariJam(menit / 60)
+            menit < jadwal.subuh -> MALAM
+            menit < jadwal.dzuhur -> PAGI
+            menit < jadwal.ashar -> SIANG
+            menit < jadwal.maghrib -> PETANG
+            else -> MALAM
+        }
     }
 }
+
+/** Rentang periode untuk ditampilkan, mis. "Subuh 04.08 – Dzuhur 11.48". */
+fun WaktuHari.rentang(jadwal: JadwalHarian?): String {
+    if (jadwal == null) return rentang
+    return when (this) {
+        WaktuHari.PAGI -> "Subuh ${formatMenit(jadwal.subuh)} – Dzuhur ${formatMenit(jadwal.dzuhur)}"
+        WaktuHari.SIANG -> "Dzuhur ${formatMenit(jadwal.dzuhur)} – Ashar ${formatMenit(jadwal.ashar)}"
+        WaktuHari.PETANG -> "Ashar ${formatMenit(jadwal.ashar)} – Maghrib ${formatMenit(jadwal.maghrib)}"
+        WaktuHari.MALAM -> "Maghrib ${formatMenit(jadwal.maghrib)} – Subuh ${formatMenit(jadwal.subuh)}"
+    }
+}
+
+/** Shalat terakhir yang waktunya sudah masuk; sebelum Subuh dianggap Isya. */
+fun tebakShalatTerakhir(jadwal: JadwalHarian?, menit: Int): WaktuShalat =
+    if (jadwal == null) {
+        tebakShalatTerakhir(menit / 60)
+    } else {
+        WaktuShalat.entries.lastOrNull { menit >= jadwal.waktu(it) } ?: WaktuShalat.ISYA
+    }
+
+fun menitDariCalendar(cal: Calendar): Int = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
 
 /** Tebakan awal shalat yang baru saja dikerjakan, bisa diganti pengguna. */
 fun tebakShalatTerakhir(jam: Int): WaktuShalat = when (jam) {

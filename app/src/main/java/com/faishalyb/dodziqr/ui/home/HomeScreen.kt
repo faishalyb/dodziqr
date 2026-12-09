@@ -25,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -44,6 +45,10 @@ import com.faishalyb.dodziqr.data.WaktuHari
 import com.faishalyb.dodziqr.data.WaktuShalat
 import com.faishalyb.dodziqr.data.formatJam
 import com.faishalyb.dodziqr.data.formatTanggal
+import com.faishalyb.dodziqr.data.jadwal.JadwalState
+import com.faishalyb.dodziqr.data.jadwal.SumberJadwal
+import com.faishalyb.dodziqr.data.menitDariCalendar
+import com.faishalyb.dodziqr.data.rentang
 import com.faishalyb.dodziqr.data.jumlahDzikir
 import com.faishalyb.dodziqr.data.jumlahSurah
 import com.faishalyb.dodziqr.data.tanggalKey
@@ -51,18 +56,25 @@ import com.faishalyb.dodziqr.ui.components.LogoPlaceholder
 import com.faishalyb.dodziqr.ui.components.rememberSekarang
 import com.faishalyb.dodziqr.ui.theme.DzikirGreen
 import com.faishalyb.dodziqr.ui.theme.DzikirTheme
-import java.util.Calendar
 
 @Composable
 fun HomeScreen(
     dzikirRepository: DzikirRepository,
     sesi: List<Sesi>,
+    jadwal: JadwalState,
+    onPerbaruiJadwal: () -> Unit,
+    onMintaIzinLokasi: () -> Unit,
+    onPilihKota: () -> Unit,
     onBaca: (Kategori) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val sekarang by rememberSekarang()
-    val waktu = WaktuHari.dariJam(sekarang.get(Calendar.HOUR_OF_DAY))
+    val menit = menitDariCalendar(sekarang)
     val hariIni = tanggalKey(sekarang)
+    val info = jadwal.info?.takeIf { it.hariIni.tanggal == hariIni }
+    val waktu = WaktuHari.dari(info?.hariIni, menit)
+    // Ganti hari -> ambil jadwal hari baru.
+    LaunchedEffect(hariIni) { onPerbaruiJadwal() }
     val sesiHariIni = sesi.filter { it.tanggal == hariIni }
     val dokumen = remember { Kategori.entries.associateWith { dzikirRepository.load(it) } }
 
@@ -76,8 +88,22 @@ fun HomeScreen(
             WaktuCard(
                 waktu = waktu,
                 jam = formatJam(sekarang.time),
+                rentang = waktu.rentang(info?.hariIni),
+                sumber = when (info?.sumber) {
+                    SumberJadwal.KEMENAG -> "Periode mengikuti jadwal shalat ${info.lokasi ?: "setempat"}."
+                    SumberJadwal.HITUNGAN -> "Periode mengikuti jadwal shalat yang dihitung dari lokasimu."
+                    null -> "Perkiraan berdasarkan jam. Atur lokasi agar mengikuti jadwal shalat."
+                },
                 saranTersedia = dokumen[waktu.saran] != null,
                 onBaca = { onBaca(waktu.saran) },
+            )
+        }
+        item {
+            JadwalShalatCard(
+                state = jadwal.copy(info = info),
+                menitSekarang = menit,
+                onMintaIzinLokasi = onMintaIzinLokasi,
+                onPilihKota = onPilihKota,
             )
         }
         item {
@@ -121,7 +147,14 @@ private fun Header(tanggal: String) {
 }
 
 @Composable
-private fun WaktuCard(waktu: WaktuHari, jam: String, saranTersedia: Boolean, onBaca: () -> Unit) {
+private fun WaktuCard(
+    waktu: WaktuHari,
+    jam: String,
+    rentang: String,
+    sumber: String,
+    saranTersedia: Boolean,
+    onBaca: () -> Unit,
+) {
     val gradient = Brush.linearGradient(listOf(DzikirGreen, Color(0xFF155240)))
     Column(
         Modifier
@@ -142,6 +175,7 @@ private fun WaktuCard(waktu: WaktuHari, jam: String, saranTersedia: Boolean, onB
                     style = MaterialTheme.typography.displaySmall.copy(fontFamily = FontFamily.Monospace, fontSize = 40.sp),
                     color = Color.White,
                 )
+                Text(rentang, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
             }
             Box(
                 Modifier
@@ -174,7 +208,7 @@ private fun WaktuCard(waktu: WaktuHari, jam: String, saranTersedia: Boolean, onB
         }
         Spacer(Modifier.height(8.dp))
         Text(
-            "Perkiraan berdasarkan jam perangkat, belum mengikuti jadwal shalat setempat.",
+            sumber,
             style = MaterialTheme.typography.bodySmall,
             color = Color.White.copy(alpha = 0.6f),
         )

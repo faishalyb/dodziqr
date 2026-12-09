@@ -48,6 +48,17 @@ python3 tools/extract_dzikir.py --check # gagal jika JSON belum sinkron dengan d
 
 Aplikasi membaca konten dari `app/src/main/assets/dzikir/*.json`, **bukan** dari HTML/PDF. JSON tersebut hasil skrip — jangan diedit manual; ubah dokumen di `docs/` lalu jalankan ulang skripnya. Skrip memverifikasi bahwa setiap karakter Arab dan setiap teks di JSON identik dengan sumbernya, dan berhenti dengan error jika struktur HTML tidak dikenali.
 
+## Jadwal shalat
+
+Kode di `app/src/main/java/com/faishalyb/dodziqr/data/jadwal/`. Urutan sumber (`JadwalRepository`):
+
+1. Jadwal Kemenag yang sudah tersimpan untuk hari ini (tanpa internet)
+2. Online → unduh jadwal sebulan dari **MyQuran API** (`api.myquran.com/v2/sholat`, per ID kab/kota), simpan
+3. Offline & belum ada simpanan → hitung di perangkat dengan library **Adhan** (`KalkulatorJadwal`, kriteria Kemenag 20°/18°, Syafi'i, koreksi menit hasil kalibrasi — jangan diubah tanpa kalibrasi ulang)
+4. Tanpa lokasi sama sekali → periode waktu memakai perkiraan jam
+
+Kota otomatis: GPS (izin lokasi perkiraan) → Geocoder → `PencocokKota` ke daftar MyQuran; pengguna juga bisa memilih kota manual. Periode: Pagi = Subuh–Dzuhur, Siang = Dzuhur–Ashar, Petang = Ashar–Maghrib, Malam = Maghrib–Subuh.
+
 ## Fitur inti
 
 - Tiga kategori: **Setelah Shalat**, **Pagi**, **Petang**

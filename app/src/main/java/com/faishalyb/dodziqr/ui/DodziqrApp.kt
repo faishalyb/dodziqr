@@ -1,6 +1,9 @@
 package com.faishalyb.dodziqr.ui
 
+import android.Manifest
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -38,6 +41,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.faishalyb.dodziqr.data.DzikirRepository
 import com.faishalyb.dodziqr.data.Kategori
 import com.faishalyb.dodziqr.data.ProgressRepository
+import com.faishalyb.dodziqr.data.jadwal.JadwalRepository
+import com.faishalyb.dodziqr.ui.home.PilihKotaSheet
 import com.faishalyb.dodziqr.ui.achieve.AchieveScreen
 import com.faishalyb.dodziqr.ui.home.HomeScreen
 import com.faishalyb.dodziqr.ui.reader.ReaderScreen
@@ -56,7 +61,11 @@ private sealed interface Layar {
 }
 
 @Composable
-fun DodziqrApp(dzikirRepository: DzikirRepository, progressRepository: ProgressRepository) {
+fun DodziqrApp(
+    dzikirRepository: DzikirRepository,
+    progressRepository: ProgressRepository,
+    jadwalRepository: JadwalRepository,
+) {
     var splashSelesai by rememberSaveable { mutableStateOf(false) }
     var bacaId by rememberSaveable { mutableStateOf<String?>(null) }
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
@@ -87,6 +96,7 @@ fun DodziqrApp(dzikirRepository: DzikirRepository, progressRepository: ProgressR
                 onTab = { tab = it },
                 dzikirRepository = dzikirRepository,
                 progressRepository = progressRepository,
+                jadwalRepository = jadwalRepository,
                 onBaca = { bacaId = it.id },
             )
             is Layar.Baca -> {
@@ -95,9 +105,11 @@ fun DodziqrApp(dzikirRepository: DzikirRepository, progressRepository: ProgressR
                 if (dokumen == null) {
                     LaunchedEffect(Unit) { bacaId = null }
                 } else {
+                    val jadwal by jadwalRepository.state.collectAsState()
                     ReaderScreen(
                         kategori = target.kategori,
                         dokumen = dokumen,
+                        jadwal = jadwal.info?.hariIni,
                         progressRepository = progressRepository,
                         onBack = { bacaId = null },
                     )
@@ -113,11 +125,33 @@ private fun MainScaffold(
     onTab: (Tab) -> Unit,
     dzikirRepository: DzikirRepository,
     progressRepository: ProgressRepository,
+    jadwalRepository: JadwalRepository,
     onBaca: (Kategori) -> Unit,
 ) {
     val sesi by progressRepository.sesi.collectAsState()
+    val jadwal by jadwalRepository.state.collectAsState()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    var tampilPilihKota by rememberSaveable { mutableStateOf(false) }
+
+    val izinLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { diizinkan ->
+        jadwalRepository.perbarui(paksa = true)
+        if (!diizinkan) {
+            scope.launch {
+                snackbar.showSnackbar("Izin lokasi tidak diberikan. Kamu tetap bisa memilih kota secara manual.")
+            }
+        }
+    }
+    val mintaIzin = { izinLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }
+
+    if (tampilPilihKota) {
+        PilihKotaSheet(
+            jadwalRepository = jadwalRepository,
+            state = jadwal,
+            onMintaIzin = mintaIzin,
+            onDismiss = { tampilPilihKota = false },
+        )
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -145,6 +179,10 @@ private fun MainScaffold(
             Tab.HOME -> HomeScreen(
                 dzikirRepository = dzikirRepository,
                 sesi = sesi,
+                jadwal = jadwal,
+                onPerbaruiJadwal = { jadwalRepository.perbarui() },
+                onMintaIzinLokasi = mintaIzin,
+                onPilihKota = { tampilPilihKota = true },
                 onBaca = { kategori ->
                     if (dzikirRepository.load(kategori) != null) {
                         onBaca(kategori)
