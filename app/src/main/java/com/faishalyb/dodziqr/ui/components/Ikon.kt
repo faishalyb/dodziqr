@@ -56,6 +56,20 @@ object Ikon {
         }
     }
 
+    /** Lingkaran terbelah: terang/gelap mengikuti sistem. */
+    val Sistem: ImageVector by lazy {
+        garis("Sistem") {
+            moveTo(4f, 12f)
+            arcTo(8f, 8f, 0f, true, true, 20f, 12f)
+            arcTo(8f, 8f, 0f, true, true, 4f, 12f)
+            close()
+            moveTo(12f, 4f); lineTo(12f, 20f)
+            moveTo(12f, 8f); lineTo(16f, 8f)
+            moveTo(12f, 12f); lineTo(18f, 12f)
+            moveTo(12f, 16f); lineTo(16f, 16f)
+        }
+    }
+
     val Masjid: ImageVector by lazy {
         garis("Masjid") {
             moveTo(5f, 20f); lineTo(5f, 13f)

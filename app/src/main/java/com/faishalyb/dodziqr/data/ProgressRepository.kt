@@ -23,6 +23,17 @@ data class Sesi(val tanggal: String, val kategori: Kategori, val shalat: WaktuSh
     }
 }
 
+/** Pilihan tema aplikasi. */
+enum class Tema(val id: String, val label: String, val keterangan: String) {
+    SISTEM("sistem", "Ikuti sistem", "Sesuai pengaturan tema perangkat"),
+    TERANG("terang", "Terang", "Selalu memakai tema terang"),
+    GELAP("gelap", "Gelap", "Selalu memakai tema gelap");
+
+    companion object {
+        fun fromId(id: String?): Tema = entries.firstOrNull { it.id == id } ?: SISTEM
+    }
+}
+
 /** Riwayat sesi & pengaturan, disimpan lokal di SharedPreferences. */
 class ProgressRepository(context: Context) {
     private val prefs = context.getSharedPreferences("dodziqr", Context.MODE_PRIVATE)
@@ -34,6 +45,14 @@ class ProgressRepository(context: Context) {
         prefs.getInt(KEY_ARAB_SIZE, ARABIC_SIZE_DEFAULT).coerceIn(ARABIC_SIZE_MIN, ARABIC_SIZE_MAX),
     )
     val ukuranArab: StateFlow<Int> = _ukuranArab.asStateFlow()
+
+    private val _tema = MutableStateFlow(Tema.fromId(prefs.getString(KEY_TEMA, null)))
+    val tema: StateFlow<Tema> = _tema.asStateFlow()
+
+    fun setTema(tema: Tema) {
+        prefs.edit().putString(KEY_TEMA, tema.id).apply()
+        _tema.value = tema
+    }
 
     /** Catat sesi hari ini. Sesi yang sama di hari yang sama hanya dihitung sekali. */
     fun catat(kategori: Kategori, shalat: WaktuShalat?, now: Calendar = Calendar.getInstance()) {
@@ -56,5 +75,6 @@ class ProgressRepository(context: Context) {
     private companion object {
         const val KEY_SESI = "sesi"
         const val KEY_ARAB_SIZE = "ukuran_arab"
+        const val KEY_TEMA = "tema"
     }
 }

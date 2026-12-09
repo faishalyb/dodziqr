@@ -17,7 +17,9 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +72,7 @@ fun HomeScreen(
     onPerbaruiJadwal: () -> Unit,
     onMintaIzinLokasi: () -> Unit,
     onPilihKota: () -> Unit,
+    onPengaturan: () -> Unit,
     onBaca: (Kategori) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -88,7 +91,7 @@ fun HomeScreen(
         contentPadding = PaddingValues(start = JarakLayar, end = JarakLayar, top = 24.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(JarakLayar),
     ) {
-        item { Header(formatTanggal(sekarang.time)) }
+        item { Header(formatTanggal(sekarang.time), onPengaturan) }
         item {
             SorotWaktu(
                 waktu = waktu,
@@ -126,18 +129,27 @@ fun HomeScreen(
 }
 
 @Composable
-private fun Header(tanggal: String) {
-    Column(Modifier.fillMaxWidth()) {
-        Text(
-            tanggal,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            "Assalamu’alaikum",
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
+private fun Header(tanggal: String, onPengaturan: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                tanggal,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                "Assalamu’alaikum",
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+        }
+        IconButton(onClick = onPengaturan) {
+            Icon(
+                Icons.Outlined.Settings,
+                contentDescription = "Pengaturan tampilan",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

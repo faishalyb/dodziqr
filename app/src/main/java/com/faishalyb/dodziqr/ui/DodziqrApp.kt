@@ -45,6 +45,7 @@ import com.faishalyb.dodziqr.data.DzikirRepository
 import com.faishalyb.dodziqr.data.Kategori
 import com.faishalyb.dodziqr.data.ProgressRepository
 import com.faishalyb.dodziqr.data.jadwal.JadwalRepository
+import com.faishalyb.dodziqr.ui.home.PengaturanSheet
 import com.faishalyb.dodziqr.ui.home.PilihKotaSheet
 import com.faishalyb.dodziqr.ui.achieve.AchieveScreen
 import com.faishalyb.dodziqr.ui.home.HomeScreen
@@ -136,6 +137,8 @@ private fun MainScaffold(
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var tampilPilihKota by rememberSaveable { mutableStateOf(false) }
+    var tampilPengaturan by rememberSaveable { mutableStateOf(false) }
+    val tema by progressRepository.tema.collectAsState()
 
     val izinLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { diizinkan ->
         jadwalRepository.perbarui(paksa = true)
@@ -146,6 +149,14 @@ private fun MainScaffold(
         }
     }
     val mintaIzin = { izinLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }
+
+    if (tampilPengaturan) {
+        PengaturanSheet(
+            tema = tema,
+            onPilihTema = progressRepository::setTema,
+            onDismiss = { tampilPengaturan = false },
+        )
+    }
 
     if (tampilPilihKota) {
         PilihKotaSheet(
@@ -187,6 +198,7 @@ private fun MainScaffold(
                 onPerbaruiJadwal = { jadwalRepository.perbarui() },
                 onMintaIzinLokasi = mintaIzin,
                 onPilihKota = { tampilPilihKota = true },
+                onPengaturan = { tampilPengaturan = true },
                 onBaca = { kategori ->
                     if (dzikirRepository.load(kategori) != null) {
                         onBaca(kategori)
