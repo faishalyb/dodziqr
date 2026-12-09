@@ -1,0 +1,204 @@
+{
+  "skemaVersi": 1,
+  "id": "setelah-shalat",
+  "judul": "Dzikir Setelah Shalat Fardhu",
+  "sumber": "Disalin dari buku Dzikir Pagi Petang dan Sesudah Shalat Fardhu, hlm. 101–110",
+  "dibuatDari": "docs/dzikir-setelah-shalat-fardhu.html",
+  "konten": [
+    {
+      "jenis": "dzikir",
+      "nomor": 1,
+      "label": null,
+      "waktuShalat": [],
+      "bacaan": [
+        {
+          "arab": "أَسْتَغْفِرُ اللهَ",
+          "terjemah": "“Aku memohon ampun kepada Allah.”",
+          "jumlah": 3,
+          "keteranganJumlah": "Dibaca 3x"
+        },
+        {
+          "arab": "اَللّٰهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.",
+          "terjemah": "“Ya Allah, Engkau Mahasejahtera, dan hanya dari-Mu kesejahteraan. Mahasuci Engkau, wahai Rabb Pemilik keagungan dan kemuliaan.”",
+          "jumlah": 1,
+          "keteranganJumlah": "Dibaca 1x"
+        }
+      ],
+      "catatanHtml": "<b>Shahih:</b> HR. Muslim (no. 591 [135]), Ahmad (V/275, 279), an-Nasai (III/68-69), Ibnu Khuzaimah (no. 737), Abu Dawud (no. 1513), Ibnu Majah (no. 928), dan ad-Darimi (I/311) dari Tsauban <i>radhiyallahu ‘anhu</i>."
+    },
+    {
+      "jenis": "penjelasan",
+      "segmen": [
+        {
+          "tipe": "teks",
+          "html": "<b>Penjelasan: Tidak boleh ditambah</b> dengan kata:"
+        },
+        {
+          "tipe": "arab",
+          "teks": "وَإِلَيْكَ يَعُودُ السَّلَامُ، فَحَيِّنَا رَبَّنَا بِالسَّلَامِ، وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ"
+        },
+        {
+          "tipe": "teks",
+          "html": "sebab bacaan ini <b>tidak ada asalnya dari Rasulullah</b> ﷺ. Lihat <i>Misykâtul Mashâbîh</i> (I/303)."
+        }
+      ]
+    },
+    {
+      "jenis": "dzikir",
+      "nomor": 2,
+      "label": null,
+      "waktuShalat": [],
+      "bacaan": [
+        {
+          "arab": "لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ، اَللّٰهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.",
+          "terjemah": "“Tidak ada ilah (yang berhak diibadahi dengan benar) kecuali Allah Yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya segala kerajaan dan bagi-Nya segala pujian. Dialah Yang Mahakuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat mencegah apa yang Engkau beri dan tidak ada yang dapat memberi apa yang Engkau cegah. Tidak berguna kekayaan dan kemuliaan tersebut bagi pemiliknya dari siksa-Mu.”",
+          "jumlah": 1,
+          "keteranganJumlah": "Dibaca 1x"
+        }
+      ],
+      "catatanHtml": "<b>Shahih:</b> HR. Al-Bukhari (no. 844) dan Muslim (no. 593), ad-Darimi (I/311), Ibnu Khuzaimah (no. 742), Ahmad (IV/245, 247, 250, 254, 255), Abu Dawud (no. 1505), dan an-Nasai (III/70, 71) dari al-Mughirah bin Syu’bah <i>radhiyallahu ‘anhu</i>."
+    },
+    {
+      "jenis": "dzikir",
+      "nomor": 3,
+      "label": null,
+      "waktuShalat": [],
+      "bacaan": [
+        {
+          "arab": "لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ. لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ، لَا إِلٰهَ إِلَّا اللهُ، وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلٰهَ إِلَّا اللهُ مُخْلِصِيْنَ لَهُ الدِّيْنَ وَلَوْ كَرِهَ الْكَافِرُوْنَ.",
+          "terjemah": "“Tidak ada ilah (yang berhak diibadahi dengan benar) kecuali Allah Yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya segala kerajaan dan bagi-Nya segala pujian. Dialah Yang Mahakuasa atas segala sesuatu. Tidak ada daya dan kekuatan kecuali (dengan pertolongan) Allah. Tiada ilah (yang berhak diibadahi dengan benar) melainkan hanya Allah. Kami tidak beribadah kecuali kepada-Nya. Hanya bagi-Nya nikmat, anugerah, dan pujian yang baik. Tidak ada ilah (yang berhak diibadahi dengan benar) melainkan hanya Allah, dengan memurnikan ibadah hanya kepada-Nya, meskipun orang-orang kafir (kaum musyrikin) tidak menyukainya.”",
+          "jumlah": 1,
+          "keteranganJumlah": "Dibaca 1x"
+        }
+      ],
+      "catatanHtml": "<b>Shahih:</b> HR. Muslim (no. 594), Abu Dawud (no. 1506, 1507), an-Nasai (III/70), Ibnu Khuzaimah (no. 740, 741), dan Ahmad (IV/4, 5) dari Abdullah bin az-Zubair <i>radhiyallahu ‘anhuma</i>."
+    },
+    {
+      "jenis": "dzikir",
+      "nomor": 4,
+      "label": "Setelah shalat Maghrib & Shubuh",
+      "waktuShalat": [
+        "maghrib",
+        "shubuh"
+      ],
+      "bacaan": [
+        {
+          "arab": "لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيْتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ.",
+          "terjemah": "“Tidak ada ilah (yang berhak diibadahi dengan benar) kecuali Allah Yang Maha Esa, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala pujian. Dialah yang menghidupkan (orang yang sudah mati atau memberi ruh janin yang akan dilahirkan) dan yang mematikan (para makhluk). Dialah Yang Mahakuasa atas segala sesuatu.”",
+          "jumlah": 10,
+          "keteranganJumlah": "Dibaca 10x setelah shalat Maghrib dan shalat Shubuh"
+        }
+      ],
+      "catatanHtml": "Nabi ﷺ bersabda: “Barang siapa setelah shalat Maghrib dan Shubuh membaca (dzikir di atas) 10x, maka akan Allah tulis setiap satu kalinya 10 kebaikan, dihapus 10 keburukan, diangkat 10 derajat, dilindungi dari setiap keburukan, dan dilindungi dari godaan syaitan yang terkutuk.”<br><b>Shahih:</b> HR. Ahmad (IV/227, V/420), at-Tirmidzi (no. 3474) dari Abu Dzar al-Ghifari <i>radhiyallahu ‘anhu</i>. At-Tirmidzi berkata: “Hadits ini <i>hasan gharib shahih</i>.” Lihat <i>Shahîh al-Targhîb wat Tarhîb</i> (I/322-323, no. 474, 475, 477), <i>Zâdul Ma’âd</i> (I/300-301), serta <i>Silsilah al-Ahâdîts ash-Shahîhah</i> (no. 113, 114, 2563)."
+    },
+    {
+      "jenis": "dzikir",
+      "nomor": 5,
+      "label": null,
+      "waktuShalat": [],
+      "bacaan": [
+        {
+          "arab": "اَللّٰهُمَّ أَعِنِّيْ عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.",
+          "terjemah": "“Ya Allah, tolonglah aku untuk berdzikir kepada-Mu, bersyukur kepada-Mu, serta beribadah dengan baik kepada-Mu.”",
+          "jumlah": 1,
+          "keteranganJumlah": "Dibaca 1x"
+        }
+      ],
+      "catatanHtml": "<b>Shahih:</b> HR. Abu Dawud (no. 1522), an-Nasai (III/53), Ahmad (V/245), dan al-Hakim (I/273, III/273) dari Mu’adz bin Jabal <i>radhiyallahu ‘anhu</i>. Hadits ini dishahihkan oleh Imam al-Hakim dan disepakati oleh Imam adz-Dzahabi. Di awal hadits ini, bahwa Nabi ﷺ pernah berwasiat kepada Mu’adz agar dia mengucapkannya (dzikir di atas) pada setiap akhir shalat."
+    },
+    {
+      "jenis": "dzikir",
+      "nomor": 6,
+      "label": null,
+      "waktuShalat": [],
+      "bacaan": [
+        {
+          "arab": "سُبْحَانَ اللهِ",
+          "terjemah": "“Mahasuci Allah.”",
+          "jumlah": 33,
+          "keteranganJumlah": "33x"
+        },
+        {
+          "arab": "اَلْحَمْدُ لِلّٰهِ",
+          "terjemah": "“Segala puji bagi Allah.”",
+          "jumlah": 33,
+          "keteranganJumlah": "33x"
+        },
+        {
+          "arab": "اَللهُ أَكْبَرُ",
+          "terjemah": "“Allah Mahabesar.”",
+          "jumlah": 33,
+          "keteranganJumlah": "33x"
+        }
+      ],
+      "catatanHtml": null
+    },
+    {
+      "jenis": "paragraf",
+      "html": "Kemudian untuk melengkapinya (dzikir yang berjumlah 99 tersebut) menjadi seratus, disunnahkan supaya membaca lafazh:"
+    },
+    {
+      "jenis": "dzikir",
+      "nomor": 7,
+      "label": "Penyempurna 100",
+      "waktuShalat": [],
+      "bacaan": [
+        {
+          "arab": "لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ.",
+          "terjemah": "“Tidak ada ilah (yang berhak diibadahi dengan benar) kecuali Allah Yang Maha Esa, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya pujian. Dialah Yang Mahakuasa atas segala sesuatu.”",
+          "jumlah": 1,
+          "keteranganJumlah": "Dibaca 1x"
+        }
+      ],
+      "catatanHtml": "“Barang siapa membaca lafazh atau kalimat ini setiap selesai mengerjakan shalat, maka akan diampuni kesalahan (dosa)nya sekalipun seperti buih di lautan.”<br><b>Shahih:</b> HR. Muslim (no. 597), Ahmad (II/371, 483), Ibnu Khuzaimah (no. 750), dan al-Baihaqi (II/187) dari Abu Hurairah <i>radhiyallahu ‘anhu</i>."
+    },
+    {
+      "jenis": "surah",
+      "petunjukHtml": "Lalu membaca <b><i>ayat Kursi</i></b>, surah <b><i>Al-Ikhlâsh</i></b>, <b><i>Al-Falaq</i></b>, dan <b><i>An-Nâs</i></b> setiap selesai shalat wajib sebanyak satu kali.",
+      "catatanHtml": "<b>Ayat Kursi:</b> “Barang siapa membacanya setiap selesai shalat, tidak ada yang menghalanginya masuk Surga selain (sebelum datang) kematian.” <b>Shahih:</b> HR. An-Nasai dalam <i>‘Amalul Yaum wal Lailah</i> (no. 100), Ibnu Sunni dalam <i>‘Amalul Yaum wal Lailah</i> (no. 124) dari Abu Umamah. Dishahihkan al-Albani dalam <i>Shahîhul Jâmi’</i> (no. 6464) dan <i>Silsilah ash-Shahîhah</i> (no. 972).<br><b>Al-Mu’awwidzât:</b> <b>Shahih:</b> HR. Abu Dawud (no. 1523), an-Nasai (III/68), Ibnu Khuzaimah (no. 755), dan al-Hakim (I/253) dari Uqbah bin Amir <i>radhiyallahu ‘anhu</i>. Lihat <i>Shahîh at-Tirmidzi</i> (III/8, no. 2324). Ketiga surah ini dinamakan <i>al-Mu’awwidzât</i>. Lihat pula <i>Fat-hul Bâri</i> (IX/62).",
+      "surah": [
+        {
+          "judul": "Ayat Kursi — QS. Al-Baqarah: 255",
+          "basmalah": null,
+          "arab": "اَللّٰهُ لَآ إِلٰهَ إِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ ۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌ ۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۚ وَلَا يَئُوْدُهٗ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ",
+          "jumlah": 1
+        },
+        {
+          "judul": "QS. Al-Ikhlâsh",
+          "basmalah": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+          "arab": "قُلْ هُوَ اللّٰهُ اَحَدٌ ﴿١﴾ اَللّٰهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ﴿٤﴾",
+          "jumlah": 1
+        },
+        {
+          "judul": "QS. Al-Falaq",
+          "basmalah": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+          "arab": "قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ﴿٥﴾",
+          "jumlah": 1
+        },
+        {
+          "judul": "QS. An-Nâs",
+          "basmalah": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+          "arab": "قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ اِلٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+          "jumlah": 1
+        }
+      ]
+    },
+    {
+      "jenis": "dzikir",
+      "nomor": 8,
+      "label": "Setelah shalat Shubuh",
+      "waktuShalat": [
+        "shubuh"
+      ],
+      "bacaan": [
+        {
+          "arab": "اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+          "terjemah": "“Ya Allah, sesungguhnya aku mohon kepada-Mu ilmu yang bermanfaat, rezeki yang halal, dan amal yang diterima.”",
+          "jumlah": null,
+          "keteranganJumlah": null
+        }
+      ],
+      "catatanHtml": "<b>Shahih:</b> HR. Ibnu Majah (no. 925), <i>Shahîh Ibni Majah</i> (I/152, no. 753), Ibnu Sunni dalam <i>‘Amalul Yaum wal Lailah</i> (no. 54, 110), dan perawi lainnya dari Ummu Salamah <i>radhiyallahu ‘anha</i>. Lihat <i>Majma’uz Zawâ-id</i> (X/111)."
+    }
+  ]
+}

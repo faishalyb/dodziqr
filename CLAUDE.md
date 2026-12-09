@@ -1,0 +1,65 @@
+# CLAUDE.md — dodziqr
+
+Aplikasi sunnah Islam (Android) untuk membaca **dzikir setelah shalat fardhu**, **dzikir pagi**, dan **dzikir petang**.
+
+## Aturan wajib
+
+1. **Selalu gunakan skill `mobile-app-ui-design`** (`/mobile-app-ui-design`) setiap kali mengerjakan apa pun yang berhubungan dengan tampilan: membuat/mengubah layar, komponen, alur navigasi, tema, warna, tipografi, atau mockup. Panggil skill ini *sebelum* menulis kode UI.
+2. **Sumber bacaan dzikir hanya dari folder `docs/`.** Teks Arab, terjemahan, jumlah bacaan, dan takhrij hadits harus disalin persis dari dokumen di `docs/`. **Jangan pernah** menulis, melengkapi, atau "memperbaiki" teks Arab/terjemahan dari ingatan — satu harakat yang salah mengubah makna.
+3. Jika bacaan yang dibutuhkan belum ada di `docs/` (mis. dzikir pagi/petang), **berhenti dan minta pengguna menambahkan dokumennya**, jangan mengarang isinya.
+4. Pertahankan harakat, tanda baca, dan simbol (ﷺ, ٰ, dsb.) apa adanya. Jangan menormalisasi atau menghapus diakritik.
+
+## Sumber konten (`docs/`)
+
+| File | Isi |
+|------|-----|
+| `docs/dzikir-setelah-shalat-fardhu.html` | Dzikir setelah shalat fardhu — sumber utama untuk ekstraksi teks (lebih mudah di-parse daripada PDF) |
+| `docs/dzikir-setelah-shalat-fardhu.pdf` | Versi PDF dari dokumen yang sama, untuk rujukan visual |
+
+Dokumen disalin dari buku *Dzikir Pagi Petang dan Sesudah Shalat Fardhu*. Dokumen dzikir pagi dan petang belum ada — tambahkan ke `docs/` dengan pola nama `dzikir-pagi.*` dan `dzikir-petang.*`.
+
+Struktur tiap bacaan di dokumen (gunakan sebagai model data):
+- nomor urut
+- catatan waktu khusus (mis. "Setelah shalat Maghrib & Shubuh") — opsional
+- teks Arab (RTL)
+- terjemahan Bahasa Indonesia
+- jumlah bacaan (mis. "Dibaca 3x", "Dibaca 10x")
+- takhrij/derajat hadits (mis. "Shahih: HR. Muslim …")
+- penjelasan/catatan tambahan — opsional
+
+## Tech stack
+
+- Android native, **Kotlin + Jetpack Compose + Material 3** (single module `:app`)
+- AGP 9.0.1, Kotlin 2.0.21, Compose BOM 2025.07.00
+- `minSdk` 24, `targetSdk`/`compileSdk` 36, Java 11
+- Versi dependensi dikelola di `gradle/libs.versions.toml` — tambahkan dependensi lewat version catalog, bukan hard-code di `build.gradle.kts`
+- Package saat ini masih bawaan template: `com.example.myapplication` (perlu diganti sebelum rilis)
+
+## Perintah
+
+```bash
+./gradlew assembleDebug        # build APK debug
+./gradlew installDebug         # pasang ke emulator/perangkat
+./gradlew test                 # unit test
+./gradlew connectedAndroidTest # instrumented test
+python3 tools/extract_dzikir.py         # docs/*.html -> app/src/main/assets/dzikir/*.json
+python3 tools/extract_dzikir.py --check # gagal jika JSON belum sinkron dengan docs/
+```
+
+Aplikasi membaca konten dari `app/src/main/assets/dzikir/*.json`, **bukan** dari HTML/PDF. JSON tersebut hasil skrip — jangan diedit manual; ubah dokumen di `docs/` lalu jalankan ulang skripnya. Skrip memverifikasi bahwa setiap karakter Arab dan setiap teks di JSON identik dengan sumbernya, dan berhenti dengan error jika struktur HTML tidak dikenali.
+
+## Fitur inti
+
+- Tiga kategori: **Setelah Shalat**, **Pagi**, **Petang**
+- Tampilan bacaan: teks Arab besar (RTL), terjemahan, jumlah bacaan, sumber hadits
+- Penghitung (counter) per bacaan sesuai jumlah yang ditetapkan
+- Penanda bacaan khusus waktu tertentu (mis. hanya setelah Maghrib & Shubuh)
+- Bekerja **offline** — konten dibundel di dalam aplikasi
+
+## Panduan UI
+
+- Gunakan font Arab yang mendukung harakat dengan baik; ukuran teks Arab harus bisa diperbesar oleh pengguna
+- Teks Arab selalu `TextDirection.Rtl` dan rata kanan; terjemahan LTR
+- Dukung mode gelap
+- Nuansa warna mengikuti dokumen sumber: hijau tua (`#1E6B52`) sebagai aksen, latar teks Arab hijau muda (`#F4F8F5`), badge emas (`#B07A1E`)
+- Bahasa antarmuka: Bahasa Indonesia
