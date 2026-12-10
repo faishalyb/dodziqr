@@ -53,7 +53,9 @@ import com.faishalyb.dodziqr.data.Segmen
 import com.faishalyb.dodziqr.data.Surah
 import com.faishalyb.dodziqr.data.WaktuShalat
 import com.faishalyb.dodziqr.data.hitungan
+import com.faishalyb.dodziqr.ui.components.AngkaTetap
 import com.faishalyb.dodziqr.ui.components.ArabicText
+import com.faishalyb.dodziqr.ui.components.angkaTerlebar
 import com.faishalyb.dodziqr.ui.components.HtmlText
 import com.faishalyb.dodziqr.ui.components.BentukSedang
 import com.faishalyb.dodziqr.ui.components.Kartu
@@ -267,8 +269,9 @@ private fun CounterRow(keterangan: String?, h: Hitungan, penghitung: Penghitung,
                     )
                 }
                 Spacer(Modifier.width(12.dp))
-                Text(
-                    "$nilai / ${h.target}",
+                AngkaTetap(
+                    teks = "$nilai / ${h.target}",
+                    terlebar = "${angkaTerlebar(h.target.toString().length)} / ${h.target}",
                     style = MaterialTheme.typography.labelLarge.angka(),
                     color = warna,
                 )
