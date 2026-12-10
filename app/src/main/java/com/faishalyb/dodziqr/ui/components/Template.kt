@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.faishalyb.dodziqr.ui.theme.DzikirGreen
 
 /*
  * Template visual aplikasi. Semua layar disusun dari blok-blok ini supaya
@@ -74,7 +75,8 @@ fun temaGelap(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.
 fun warnaSorot(): WarnaSorot {
     val c = MaterialTheme.colorScheme
     return if (temaGelap()) {
-        WarnaSorot(c.primaryContainer, c.onPrimaryContainer, c.primary, c.onPrimary)
+        // Tombol tetap putih bertulisan hijau tua, sama seperti di tema terang.
+        WarnaSorot(c.primaryContainer, c.onPrimaryContainer, Color.White, DzikirGreen)
     } else {
         WarnaSorot(c.primary, c.onPrimary, c.onPrimary, c.primary)
     }

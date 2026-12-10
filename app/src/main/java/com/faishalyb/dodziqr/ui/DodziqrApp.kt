@@ -230,7 +230,8 @@ private fun MainScaffold(
 @Composable
 private fun NavigasiMelayang(tab: Tab, onTab: (Tab) -> Unit) {
     val c = MaterialTheme.colorScheme
-    val bayangan = (if (temaGelap()) Color.Black else c.primary).copy(alpha = 0.3f)
+    val gelap = temaGelap()
+    val bayangan = (if (gelap) Color.Black else c.primary).copy(alpha = 0.3f)
     Box(
         Modifier
             .fillMaxWidth()
@@ -255,7 +256,15 @@ private fun NavigasiMelayang(tab: Tab, onTab: (Tab) -> Unit) {
             Tab.entries.forEach { t ->
                 val dipilih = t == tab
                 val latar by animateColorAsState(if (dipilih) c.primaryContainer else Color.Transparent, label = "latar")
-                val isi by animateColorAsState(if (dipilih) c.onPrimaryContainer else c.onSurfaceVariant, label = "isi")
+                // Mode gelap: teks & ikon putih; kapsul tab terpilih tetap hijau.
+                val isi by animateColorAsState(
+                    when {
+                        gelap -> Color.White
+                        dipilih -> c.onPrimaryContainer
+                        else -> c.onSurfaceVariant
+                    },
+                    label = "isi",
+                )
                 Row(
                     Modifier
                         .weight(1f)
