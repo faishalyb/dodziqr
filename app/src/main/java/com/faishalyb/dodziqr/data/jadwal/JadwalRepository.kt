@@ -73,6 +73,25 @@ class JadwalRepository(
         }
     }
 
+    /** Ada izin lokasi (perkiraan atau tepat). */
+    fun punyaIzinLokasi(): Boolean = lokasi.punyaIzin()
+
+    /**
+     * Koordinat untuk arah kiblat: lokasi terkini bila ada izin (lalu disimpan),
+     * jika tidak, koordinat terakhir yang tersimpan. null bila belum pernah ada lokasi.
+     */
+    suspend fun koordinatKiblat(): Koordinat? {
+        val baru = runCatching { lokasi.lokasiTerkini() }.getOrNull()
+        if (baru != null) {
+            simpanKoordinat(baru)
+            return baru
+        }
+        return koordinatTersimpan()
+    }
+
+    /** Nama wilayah yang tersimpan untuk koordinat ini (bila masih dekat). */
+    fun namaWilayah(k: Koordinat): String? = namaWilayahUntuk(k)
+
     /** Daftar kab/kota MyQuran (tersimpan; diunduh jika belum ada). null jika offline & belum tersimpan. */
     suspend fun daftarKota(): List<KotaMyQuran>? = withContext(Dispatchers.IO) {
         val simpan = prefs.getString(KEY_DAFTAR_KOTA, null)?.let { MyQuranApi.decodeKota(it) }

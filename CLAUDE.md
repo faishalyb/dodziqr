@@ -59,6 +59,10 @@ Kode di `app/src/main/java/com/faishalyb/dodziqr/data/jadwal/`. Urutan sumber (`
 
 Kota otomatis: GPS (izin lokasi perkiraan) → Geocoder → `PencocokKota` ke daftar MyQuran; pengguna juga bisa memilih kota manual. Periode: Pagi = Subuh–Dzuhur, Siang = Dzuhur–Ashar, Petang = Ashar–Maghrib, Malam = Maghrib–Subuh.
 
+## Arah kiblat
+
+Kode di `data/kiblat/Kiblat.kt` (rumus arah lingkaran besar ke Ka'bah 21.422487, 39.826206; ada unit test) dan `ui/kiblat/` (`KiblatScreen`, `rememberKompas`). Kompas memakai sensor rotation vector (cadangan: akselerometer + magnetometer), dikoreksi ke utara sejati dengan deklinasi `GeomagneticField`; sensor tidak butuh izin runtime, cukup `uses-feature` opsional di manifest. Lokasi memakai izin lokasi perkiraan yang sama dengan jadwal shalat (`JadwalRepository.koordinatKiblat()`). Dianggap menghadap kiblat bila selisih ≤ 3°.
+
 ## Fitur inti
 
 - Tiga kategori: **Setelah Shalat**, **Pagi**, **Petang**
@@ -78,6 +82,6 @@ Kota otomatis: GPS (izin lokasi perkiraan) → Geocoder → `PencocokKota` ke da
 - Bahasa antarmuka: Bahasa Indonesia
 - **Satu template** (`ui/components/Template.kt`): `KartuSorot` (hijau, maks. satu per layar) untuk info terpenting, `Kartu` putih bergaris tipis untuk isi lain, daftar = `Kartu(padding = 0.dp)` + `BarisKartu` + `PemisahBaris`, status = `Pil`. Jangan membuat gaya kartu baru per layar
 - Ikon sedikit dan satu warna: ikon garis di `ui/components/Ikon.kt` atau Material, selalu di-`tint` hijau/abu (emas hanya untuk lencana & jumlah bacaan). Jangan pakai emoji di UI
-- Navigasi bawah = `NavigasiMelayang` (pil melayang di `ui/DodziqrApp.kt`). Konten bergulir di belakangnya: layar tab baru wajib menambahkan `ruangBawah` ke `contentPadding` bawah agar item terakhir tidak tertutup
+- Navigasi bawah = `NavigasiMelayang` (`ui/DodziqrApp.kt`): satu bar melayang berlekuk (`BentukBarBerlekuk`) dengan tab ikon saja tanpa teks (Beranda, Pencapaian; terpilih = ikon hijau + titik), dan tombol Kiblat bulat hijau duduk di lekukan tengah tanpa menempel. Konten bergulir di belakangnya: layar tab baru wajib menambahkan `ruangBawah` ke `contentPadding` bawah agar item terakhir tidak tertutup
 - Kartu utama Beranda memakai ilustrasi `PemandanganWaktu` (`ui/components/PemandanganWaktu.kt`, Canvas) yang berganti per periode: Pagi matahari cerah, Siang matahari terik, Petang matahari senja, Malam bulan sabit & bintang. Hanya di sini warna bebas (langit, matahari); bagian bawahnya menyatu dengan latar kartu lewat `WaktuHari.warnaTanah()`. Cuaca, musim, dan fase bulan belum ada
 - Angka (jam, hitungan) pakai `TextStyle.angka()`, bukan font monospace. Poppins tidak punya angka tabular, jadi angka yang berubah di tempat (penghitung) pakai `AngkaTetap` (`ui/components/Teks.kt`) agar lebarnya tidak bergeser

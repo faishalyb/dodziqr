@@ -7,6 +7,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- Arah kiblat: kompas memakai sensor magnet & gerak (tanpa izin runtime). Opsional:
+         perangkat tanpa kompas tetap bisa memasang aplikasi dan melihat derajat kiblat. -->
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+
     <application
         android:name=".DodziqrApplication"
         android:allowBackup="true"

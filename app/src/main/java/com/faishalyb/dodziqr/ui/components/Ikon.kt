@@ -69,6 +69,17 @@ object Ikon {
         }
     }
 
+    /** Kompas: lingkaran dengan jarum belah ketupat. */
+    val Kiblat: ImageVector by lazy {
+        garis("Kiblat") {
+            moveTo(3f, 12f)
+            arcTo(9f, 9f, 0f, true, true, 21f, 12f)
+            arcTo(9f, 9f, 0f, true, true, 3f, 12f)
+            close()
+            moveTo(15.5f, 8.5f); lineTo(13.4f, 13.4f); lineTo(8.5f, 15.5f); lineTo(10.6f, 10.6f); close()
+        }
+    }
+
     val Masjid: ImageVector by lazy {
         garis("Masjid") {
             moveTo(5f, 20f); lineTo(5f, 13f)
