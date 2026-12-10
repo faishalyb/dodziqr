@@ -33,6 +33,7 @@ object DzikirParser {
                     terjemah = it.str("terjemah"),
                     jumlah = it.int("jumlah"),
                     keteranganJumlah = it.str("keteranganJumlah"),
+                    basmalah = it.str("basmalah"),
                 )
             },
             catatanHtml = o.str("catatanHtml"),

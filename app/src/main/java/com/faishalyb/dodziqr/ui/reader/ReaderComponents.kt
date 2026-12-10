@@ -139,6 +139,7 @@ private fun BacaanBlock(b: Bacaan, h: Hitungan, ukuranArab: Int, penghitung: Pen
     ArabBox(
         text = b.arab,
         ukuranArab = ukuranArab,
+        basmalah = b.basmalah,
         onTap = { if (penghitung.tambah(h)) haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
     )
     b.terjemah?.let {
@@ -154,8 +155,8 @@ private fun BacaanBlock(b: Bacaan, h: Hitungan, ukuranArab: Int, penghitung: Pen
 }
 
 @Composable
-private fun ArabBox(text: String, ukuranArab: Int, onTap: () -> Unit) {
-    Box(
+private fun ArabBox(text: String, ukuranArab: Int, onTap: () -> Unit, basmalah: String? = null) {
+    Column(
         Modifier
             .fillMaxWidth()
             .clip(BentukSedang)
@@ -163,6 +164,7 @@ private fun ArabBox(text: String, ukuranArab: Int, onTap: () -> Unit) {
             .clickable(onClick = onTap)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
+        basmalah?.let { ArabicText(it, ukuranArab, Modifier.fillMaxWidth(), textAlign = TextAlign.Center) }
         ArabicText(text, ukuranArab, Modifier.fillMaxWidth())
     }
 }
@@ -197,6 +199,9 @@ fun SurahCard(surah: Surah, index: Int, ukuranArab: Int, penghitung: Penghitung)
     }
 }
 
+/** Keterangan jumlah lebih panjang dari ini dipindah ke baris sendiri di atas tombol. */
+private const val PANJANG_KETERANGAN_SEBARIS = 18
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CounterRow(keterangan: String?, h: Hitungan, penghitung: Penghitung, adaJumlah: Boolean) {
@@ -209,12 +214,19 @@ private fun CounterRow(keterangan: String?, h: Hitungan, penghitung: Penghitung,
         label = "counterScale",
     )
 
+    // Keterangan panjang dari dokumen (mis. "Dibaca 1x atau 10x, dan boleh juga …") tampil utuh
+    // di baris sendiri; yang pendek tetap sebaris dengan tombol hitungan.
+    val keteranganPanjang = keterangan != null && keterangan.length > PANJANG_KETERANGAN_SEBARIS
+    if (keteranganPanjang) {
+        Pil(keterangan!!, nada = Nada.EMAS, maxLines = Int.MAX_VALUE)
+        Spacer(Modifier.height(8.dp))
+    }
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = if (keteranganPanjang) Arrangement.End else Arrangement.SpaceBetween,
     ) {
-        if (keterangan != null) {
+        if (keterangan != null && !keteranganPanjang) {
             Pil(keterangan, Modifier.weight(1f, fill = false), nada = Nada.EMAS)
         }
         Spacer(Modifier.width(8.dp))

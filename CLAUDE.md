@@ -23,7 +23,7 @@ Dokumen disalin dari buku *Dzikir Pagi Petang dan Sesudah Shalat Fardhu*. Dokume
 Struktur tiap bacaan di dokumen (gunakan sebagai model data):
 - nomor urut
 - catatan waktu khusus (mis. "Setelah shalat Maghrib & Shubuh") — opsional
-- teks Arab (RTL)
+- teks Arab (RTL) — basmalah pembuka surah (`<div class="basmalah">`) disimpan terpisah di field `basmalah` dan ditampilkan rata tengah di atas ayat
 - terjemahan Bahasa Indonesia
 - jumlah bacaan (mis. "Dibaca 3x", "Dibaca 10x")
 - takhrij/derajat hadits (mis. "Shahih: HR. Muslim …")

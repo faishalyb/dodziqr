@@ -55,6 +55,8 @@ data class Bacaan(
     /** null jika dokumen tidak menyebut jumlah bacaan. */
     val jumlah: Int?,
     val keteranganJumlah: String?,
+    /** Basmalah pembuka (mis. surah pendek), ditampilkan terpisah di atas [arab]. */
+    val basmalah: String? = null,
 )
 
 data class Penjelasan(val segmen: List<Segmen>) : Konten

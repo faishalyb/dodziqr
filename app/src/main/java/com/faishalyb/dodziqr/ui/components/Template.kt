@@ -150,7 +150,7 @@ fun PemisahBaris(menjorok: Dp = 72.dp) {
 enum class Nada { NETRAL, AKSEN, EMAS }
 
 @Composable
-fun Pil(teks: String, modifier: Modifier = Modifier, nada: Nada = Nada.NETRAL) {
+fun Pil(teks: String, modifier: Modifier = Modifier, nada: Nada = Nada.NETRAL, maxLines: Int = 1) {
     val c = MaterialTheme.colorScheme
     val (latar, isi) = when (nada) {
         Nada.NETRAL -> c.surfaceVariant to c.onSurfaceVariant
@@ -161,7 +161,7 @@ fun Pil(teks: String, modifier: Modifier = Modifier, nada: Nada = Nada.NETRAL) {
         teks,
         style = MaterialTheme.typography.labelMedium,
         color = isi,
-        maxLines = 1,
+        maxLines = maxLines,
         modifier = modifier
             .clip(BentukKecil)
             .background(latar)

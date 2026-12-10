@@ -228,7 +228,12 @@ def extract_dzikir_item(item):
             continue
         if el.has_class("box", "ar"):
             counts = el.find_all(lambda n: n.has_class("count"))
-            b = new_bacaan(text(el, skip=lambda n: n.has_class("count")))
+            bas = el.find(lambda n: n.has_class("basmalah"))
+            b = new_bacaan(text(el, skip=lambda n: n.has_class("count") or n.has_class("basmalah")))
+            if bas is not None:
+                # Basmalah di blok tersendiri (mis. surah pendek) — disimpan terpisah agar
+                # tidak menempel ke ayat pertama saat teks diratakan.
+                b["basmalah"] = text(bas)
             b["_jumlahDalamTeks"] = [parse_jumlah(text(c)) for c in counts]
             bacaan.append(b)
             pending_tr = [b]
