@@ -37,7 +37,11 @@ class LokasiProvider(private val context: Context) {
         return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
-    /** Lokasi terakhir yang masih segar, atau minta lokasi baru (maks. 10 detik). */
+    /**
+     * Lokasi terakhir yang masih segar, atau minta lokasi baru (maks. 10 detik per penyedia).
+     * Penyedia jaringan dicoba dulu karena cepat; jika gagal (mis. offline), lanjut ke GPS
+     * yang tidak butuh internet.
+     */
     @SuppressLint("MissingPermission")
     suspend fun lokasiTerkini(): Koordinat? = withContext(Dispatchers.Main) {
         if (!punyaIzin()) return@withContext null
@@ -48,9 +52,12 @@ class LokasiProvider(private val context: Context) {
         if (terakhir != null && System.currentTimeMillis() - terakhir.time < 30 * 60_000L) {
             return@withContext terakhir.koordinat()
         }
-        val provider = listOf(LocationManager.NETWORK_PROVIDER, "fused", LocationManager.GPS_PROVIDER)
-            .firstOrNull { it in providers }
-        val baru = provider?.let { withTimeoutOrNull(10_000) { mintaSekali(it) } }
+        var baru: Location? = null
+        for (provider in listOf(LocationManager.NETWORK_PROVIDER, "fused", LocationManager.GPS_PROVIDER)) {
+            if (provider !in providers) continue
+            baru = withTimeoutOrNull(10_000) { mintaSekali(provider) }
+            if (baru != null) break
+        }
         (baru ?: terakhir)?.koordinat()
     }
 

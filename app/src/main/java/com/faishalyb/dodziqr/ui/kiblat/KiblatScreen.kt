@@ -120,7 +120,7 @@ fun KiblatScreen(jadwalRepository: JadwalRepository, onBack: () -> Unit) {
         ) {
             val k = koordinat
             when {
-                k != null -> IsiKiblat(k, jadwalRepository.namaWilayah(k))
+                k != null -> IsiKiblat(k)
                 memuat -> Memuat()
                 else -> TanpaLokasi(
                     izin = izin,
@@ -133,7 +133,7 @@ fun KiblatScreen(jadwalRepository: JadwalRepository, onBack: () -> Unit) {
 }
 
 @Composable
-private fun IsiKiblat(lokasi: Koordinat, namaWilayah: String?) {
+private fun IsiKiblat(lokasi: Koordinat) {
     val kiblat = remember(lokasi) { arahKiblat(lokasi) }
     val jarak = remember(lokasi) { jarakKeKaabah(lokasi) }
     val kompas by rememberKompas(lokasi)
@@ -196,7 +196,7 @@ private fun IsiKiblat(lokasi: Koordinat, namaWilayah: String?) {
         Kartu(padding = 0.dp) {
             Baris("Jarak ke Ka'bah", String.format(Locale("id", "ID"), "%,.0f km", jarak))
             PemisahBaris(menjorok = 16.dp)
-            Baris("Lokasi", namaWilayah ?: String.format(Locale.US, "%.3f, %.3f", lokasi.lat, lokasi.lon))
+            Baris("Koordinat", teksKoordinat(lokasi))
             if (kompas.tersedia) {
                 PemisahBaris(menjorok = 16.dp)
                 Baris("Akurasi kompas", if (kompas.akurasiRendah) "Perlu kalibrasi" else "Baik")
@@ -224,6 +224,14 @@ private fun IsiKiblat(lokasi: Koordinat, namaWilayah: String?) {
         )
         Spacer(Modifier.height(24.dp))
     }
+}
+
+/** Koordinat gaya Indonesia, mis. "6,225° LS · 106,900° BT". Dihitung di perangkat, tanpa internet. */
+private fun teksKoordinat(k: Koordinat): String {
+    val id = Locale("id", "ID")
+    val lintang = String.format(id, "%.3f° %s", abs(k.lat), if (k.lat < 0) "LS" else "LU")
+    val bujur = String.format(id, "%.3f° %s", abs(k.lon), if (k.lon < 0) "BB" else "BT")
+    return "$lintang · $bujur"
 }
 
 @Composable

@@ -61,7 +61,7 @@ Kota otomatis: GPS (izin lokasi perkiraan) → Geocoder → `PencocokKota` ke da
 
 ## Arah kiblat
 
-Kode di `data/kiblat/Kiblat.kt` (rumus arah lingkaran besar ke Ka'bah 21.422487, 39.826206; ada unit test) dan `ui/kiblat/` (`KiblatScreen`, `rememberKompas`). Kompas memakai sensor rotation vector (cadangan: akselerometer + magnetometer), dikoreksi ke utara sejati dengan deklinasi `GeomagneticField`; sensor tidak butuh izin runtime, cukup `uses-feature` opsional di manifest. Lokasi memakai izin lokasi perkiraan yang sama dengan jadwal shalat (`JadwalRepository.koordinatKiblat()`). Dianggap menghadap kiblat bila selisih ≤ 3°.
+Kode di `data/kiblat/Kiblat.kt` (rumus arah lingkaran besar ke Ka'bah 21.422487, 39.826206; ada unit test) dan `ui/kiblat/` (`KiblatScreen`, `rememberKompas`). Kompas memakai sensor rotation vector (cadangan: akselerometer + magnetometer), dikoreksi ke utara sejati dengan deklinasi `GeomagneticField`; sensor tidak butuh izin runtime, cukup `uses-feature` opsional di manifest. Lokasi memakai izin lokasi perkiraan yang sama dengan jadwal shalat (`JadwalRepository.koordinatKiblat()`). Dianggap menghadap kiblat bila selisih ≤ 3°. Fitur ini harus jalan offline: tampilkan koordinat (bukan nama kota hasil Geocoder yang butuh internet); `LokasiProvider.lokasiTerkini()` mencoba penyedia jaringan lalu GPS.
 
 ## Fitur inti
 

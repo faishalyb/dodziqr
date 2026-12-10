@@ -89,9 +89,6 @@ class JadwalRepository(
         return koordinatTersimpan()
     }
 
-    /** Nama wilayah yang tersimpan untuk koordinat ini (bila masih dekat). */
-    fun namaWilayah(k: Koordinat): String? = namaWilayahUntuk(k)
-
     /** Daftar kab/kota MyQuran (tersimpan; diunduh jika belum ada). null jika offline & belum tersimpan. */
     suspend fun daftarKota(): List<KotaMyQuran>? = withContext(Dispatchers.IO) {
         val simpan = prefs.getString(KEY_DAFTAR_KOTA, null)?.let { MyQuranApi.decodeKota(it) }
