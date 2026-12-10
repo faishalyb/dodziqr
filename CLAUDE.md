@@ -76,4 +76,5 @@ Kota otomatis: GPS (izin lokasi perkiraan) → Geocoder → `PencocokKota` ke da
 - Bahasa antarmuka: Bahasa Indonesia
 - **Satu template** (`ui/components/Template.kt`): `KartuSorot` (hijau, maks. satu per layar) untuk info terpenting, `Kartu` putih bergaris tipis untuk isi lain, daftar = `Kartu(padding = 0.dp)` + `BarisKartu` + `PemisahBaris`, status = `Pil`. Jangan membuat gaya kartu baru per layar
 - Ikon sedikit dan satu warna: ikon garis di `ui/components/Ikon.kt` atau Material, selalu di-`tint` hijau/abu (emas hanya untuk lencana & jumlah bacaan). Jangan pakai emoji di UI
+- Kartu utama Beranda memakai ilustrasi `PemandanganWaktu` (`ui/components/PemandanganWaktu.kt`, Canvas) yang berganti per periode: Pagi matahari cerah, Siang matahari terik, Petang matahari senja, Malam bulan sabit & bintang. Hanya di sini warna bebas (langit, matahari); bagian bawahnya menyatu dengan latar kartu lewat `WaktuHari.warnaTanah()`. Cuaca, musim, dan fase bulan belum ada
 - Angka (jam, hitungan) pakai `TextStyle.angka()` (tabular), bukan font monospace

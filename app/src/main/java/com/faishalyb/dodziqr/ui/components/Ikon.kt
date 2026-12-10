@@ -9,7 +9,6 @@ import androidx.compose.ui.graphics.vector.PathBuilder
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 import com.faishalyb.dodziqr.data.Kategori
-import com.faishalyb.dodziqr.data.WaktuHari
 
 /**
  * Ikon garis satu gaya (24dp, garis 1.8) untuk waktu dan kategori bacaan.
@@ -82,13 +81,6 @@ object Ikon {
             lineTo(14f, 20f)
         }
     }
-}
-
-fun WaktuHari.ikon(): ImageVector = when (this) {
-    WaktuHari.PAGI -> Ikon.Pagi
-    WaktuHari.SIANG -> Ikon.Siang
-    WaktuHari.PETANG -> Ikon.Petang
-    WaktuHari.MALAM -> Ikon.Malam
 }
 
 fun Kategori.ikon(): ImageVector = when (this) {

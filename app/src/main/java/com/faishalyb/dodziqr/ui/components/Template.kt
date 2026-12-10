@@ -66,27 +66,46 @@ fun Kartu(
 @Immutable
 data class WarnaSorot(val latar: Color, val isi: Color, val tombol: Color, val isiTombol: Color)
 
+/** True jika tema yang sedang dipakai (pilihan pengguna atau sistem) adalah gelap. */
+@Composable
+fun temaGelap(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f
+
 @Composable
 fun warnaSorot(): WarnaSorot {
     val c = MaterialTheme.colorScheme
-    return if (c.background.luminance() < 0.5f) {
+    return if (temaGelap()) {
         WarnaSorot(c.primaryContainer, c.onPrimaryContainer, c.primary, c.onPrimary)
     } else {
         WarnaSorot(c.primary, c.onPrimary, c.onPrimary, c.primary)
     }
 }
 
-/** Kartu aksen hijau. Cukup satu per layar agar tetap menonjol. */
+/**
+ * Kartu aksen hijau. Cukup satu per layar agar tetap menonjol.
+ * [ilustrasi] opsional digambar penuh di bagian atas kartu (mis. [PemandanganWaktu]);
+ * [latar] sebaiknya sama dengan warna dasar ilustrasi agar keduanya menyatu.
+ */
 @Composable
-fun KartuSorot(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun KartuSorot(
+    modifier: Modifier = Modifier,
+    latar: Color = warnaSorot().latar,
+    ilustrasi: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Column(
         modifier
             .fillMaxWidth()
             .clip(BentukKartu)
-            .background(warnaSorot().latar)
-            .padding(24.dp),
-        content = content,
-    )
+            .background(latar),
+    ) {
+        ilustrasi?.invoke()
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 24.dp, end = 24.dp, bottom = 24.dp, top = if (ilustrasi != null) 8.dp else 24.dp),
+            content = content,
+        )
+    }
 }
 
 @Composable

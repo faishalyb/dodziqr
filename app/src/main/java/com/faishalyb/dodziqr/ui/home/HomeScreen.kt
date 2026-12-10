@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -61,7 +60,12 @@ import com.faishalyb.dodziqr.ui.components.PemisahBaris
 import com.faishalyb.dodziqr.ui.components.Pil
 import com.faishalyb.dodziqr.ui.components.ikon
 import com.faishalyb.dodziqr.ui.components.rememberSekarang
+import com.faishalyb.dodziqr.ui.components.PemandanganWaktu
+import com.faishalyb.dodziqr.ui.components.temaGelap
 import com.faishalyb.dodziqr.ui.components.warnaSorot
+import com.faishalyb.dodziqr.ui.components.warnaTanah
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import com.faishalyb.dodziqr.ui.theme.angka
 
 @Composable
@@ -165,22 +169,31 @@ private fun SorotWaktu(
 ) {
     val sorot = warnaSorot()
     val onPrimary = sorot.isi
-    KartuSorot {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(waktu.ikon(), contentDescription = null, tint = onPrimary.copy(alpha = 0.8f), modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(
-                buildString {
-                    append("Waktu ${waktu.nama}")
-                    info?.lokasi?.let { append(" · $it") }
-                },
-                style = MaterialTheme.typography.labelMedium,
-                color = onPrimary.copy(alpha = 0.8f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+    val gelap = temaGelap()
+    val tanah by animateColorAsState(waktu.warnaTanah(gelap), tween(800), label = "tanah")
+    KartuSorot(
+        latar = tanah,
+        ilustrasi = {
+            PemandanganWaktu(
+                waktu = waktu,
+                gelap = gelap,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp),
             )
-        }
-        Spacer(Modifier.height(16.dp))
+        },
+    ) {
+        Text(
+            buildString {
+                append("Waktu ${waktu.nama}")
+                info?.lokasi?.let { append(" · $it") }
+            },
+            style = MaterialTheme.typography.labelMedium,
+            color = onPrimary.copy(alpha = 0.8f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(8.dp))
         if (info != null) {
             val berikut = info.shalatBerikut(menit)
             Text(
