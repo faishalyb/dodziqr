@@ -5,7 +5,10 @@ import com.faishalyb.dodziqr.data.Sesi
 import com.faishalyb.dodziqr.data.Statistik
 import com.faishalyb.dodziqr.data.WaktuHari
 import com.faishalyb.dodziqr.data.WaktuShalat
+import com.faishalyb.dodziqr.data.SaranBacaan
 import com.faishalyb.dodziqr.data.epochDay
+import com.faishalyb.dodziqr.data.jadwal.JadwalHarian
+import com.faishalyb.dodziqr.data.saranBacaan
 import com.faishalyb.dodziqr.data.tebakShalatTerakhir
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -23,6 +26,34 @@ class WaktuDanStatistikTest {
         assertEquals(WaktuHari.MALAM, WaktuHari.dariJam(18))
         assertEquals(WaktuShalat.MAGHRIB, tebakShalatTerakhir(18))
         assertEquals(WaktuShalat.ISYA, tebakShalatTerakhir(1))
+    }
+
+    @Test
+    fun `saran bacaan mengikuti jadwal shalat`() {
+        // Shubuh 04.08, Terbit 05.27, Dzuhur 11.48, Ashar 15.14, Maghrib 18.02, Isya 19.18
+        val j = JadwalHarian("2026-12-09", 248, 327, 708, 914, 1082, 1158)
+        val setelah = { s: WaktuShalat -> SaranBacaan(Kategori.SETELAH_SHALAT, s) }
+        assertEquals(setelah(WaktuShalat.ISYA), saranBacaan(j, 3 * 60))
+        assertEquals(setelah(WaktuShalat.SHUBUH), saranBacaan(j, 248))
+        assertEquals(setelah(WaktuShalat.SHUBUH), saranBacaan(j, 248 + 59))
+        assertEquals(SaranBacaan(Kategori.PAGI), saranBacaan(j, 248 + 60))
+        assertEquals(SaranBacaan(Kategori.PAGI), saranBacaan(j, 707))
+        assertEquals(setelah(WaktuShalat.DZUHUR), saranBacaan(j, 708))
+        assertEquals(setelah(WaktuShalat.DZUHUR), saranBacaan(j, 900))
+        assertEquals(setelah(WaktuShalat.ASHAR), saranBacaan(j, 914 + 59))
+        assertEquals(SaranBacaan(Kategori.PETANG), saranBacaan(j, 914 + 60))
+        assertEquals(SaranBacaan(Kategori.PETANG), saranBacaan(j, 1081))
+        assertEquals(setelah(WaktuShalat.MAGHRIB), saranBacaan(j, 1082))
+        assertEquals(setelah(WaktuShalat.ISYA), saranBacaan(j, 1200))
+        assertEquals("Dzikir Setelah Shalat Shubuh", setelah(WaktuShalat.SHUBUH).judul)
+    }
+
+    @Test
+    fun `saran bacaan tanpa jadwal memakai perkiraan jam`() {
+        assertEquals(SaranBacaan(Kategori.SETELAH_SHALAT, WaktuShalat.SHUBUH), saranBacaan(null, 4 * 60 + 30))
+        assertEquals(SaranBacaan(Kategori.PAGI), saranBacaan(null, 5 * 60))
+        assertEquals(SaranBacaan(Kategori.SETELAH_SHALAT, WaktuShalat.ASHAR), saranBacaan(null, 15 * 60 + 59))
+        assertEquals(SaranBacaan(Kategori.PETANG), saranBacaan(null, 16 * 60))
     }
 
     @Test

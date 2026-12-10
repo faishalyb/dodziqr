@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.faishalyb.dodziqr.ui.theme.DzikirGreen
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -35,7 +36,9 @@ import com.faishalyb.dodziqr.data.DzikirDokumen
 import com.faishalyb.dodziqr.data.DzikirRepository
 import com.faishalyb.dodziqr.data.Kategori
 import com.faishalyb.dodziqr.data.Sesi
+import com.faishalyb.dodziqr.data.SaranBacaan
 import com.faishalyb.dodziqr.data.WaktuHari
+import com.faishalyb.dodziqr.data.saranBacaan
 import com.faishalyb.dodziqr.data.WaktuShalat
 import com.faishalyb.dodziqr.data.formatJam
 import com.faishalyb.dodziqr.data.formatTanggal
@@ -63,7 +66,6 @@ import com.faishalyb.dodziqr.ui.components.ikon
 import com.faishalyb.dodziqr.ui.components.rememberSekarang
 import com.faishalyb.dodziqr.ui.components.PemandanganWaktu
 import com.faishalyb.dodziqr.ui.components.temaGelap
-import com.faishalyb.dodziqr.ui.components.warnaSorot
 import com.faishalyb.dodziqr.ui.components.warnaTanah
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -86,6 +88,7 @@ fun HomeScreen(
     val hariIni = tanggalKey(sekarang)
     val info = jadwal.info?.takeIf { it.hariIni.tanggal == hariIni }
     val waktu = WaktuHari.dari(info?.hariIni, menit)
+    val saran = saranBacaan(info?.hariIni, menit)
     // Ganti hari -> ambil jadwal hari baru.
     LaunchedEffect(hariIni) { onPerbaruiJadwal() }
     val sesiHariIni = sesi.filter { it.tanggal == hariIni }
@@ -103,8 +106,9 @@ fun HomeScreen(
                 info = info,
                 menit = menit,
                 jam = formatJam(sekarang.time),
-                saranTersedia = dokumen[waktu.saran] != null,
-                onBaca = { onBaca(waktu.saran) },
+                saran = saran,
+                saranTersedia = dokumen[saran.kategori] != null,
+                onBaca = { onBaca(saran.kategori) },
             )
         }
         item {
@@ -124,7 +128,7 @@ fun HomeScreen(
                         kategori = kategori,
                         dokumen = dokumen[kategori],
                         sesiHariIni = sesiHariIni.filter { it.kategori == kategori },
-                        disarankan = kategori == waktu.saran,
+                        disarankan = kategori == saran.kategori,
                         onClick = { onBaca(kategori) },
                     )
                 }
@@ -165,10 +169,10 @@ private fun SorotWaktu(
     info: JadwalInfo?,
     menit: Int,
     jam: String,
+    saran: SaranBacaan,
     saranTersedia: Boolean,
     onBaca: () -> Unit,
 ) {
-    val sorot = warnaSorot()
     // Latar kartu ini selalu hijau tua (warna tanah ilustrasi), jadi teksnya putih di tema apa pun.
     val onPrimary = Color.White
     val gelap = temaGelap()
@@ -228,14 +232,17 @@ private fun SorotWaktu(
                 .fillMaxWidth()
                 .height(48.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = sorot.tombol,
-                contentColor = sorot.isiTombol,
+                // Sama di tema terang & gelap: tombol putih, tulisan hijau tua.
+                containerColor = Color.White,
+                contentColor = DzikirGreen,
             ),
             shape = BentukSedang,
         ) {
             Text(
-                if (saranTersedia) "Baca ${waktu.saran.judul}" else "${waktu.saran.judul} segera hadir",
+                if (saranTersedia) "Baca ${saran.judul}" else "${saran.judul} segera hadir",
                 style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }

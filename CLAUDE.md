@@ -65,6 +65,7 @@ Kota otomatis: GPS (izin lokasi perkiraan) → Geocoder → `PencocokKota` ke da
 - Tampilan bacaan: teks Arab besar (RTL), terjemahan, jumlah bacaan, sumber hadits
 - Penghitung (counter) per bacaan sesuai jumlah yang ditetapkan
 - Penanda bacaan khusus waktu tertentu (mis. hanya setelah Maghrib & Shubuh)
+- Tombol kartu utama Beranda menyarankan bacaan sesuai jadwal shalat (`saranBacaan` di `data/Waktu.kt`): 1 jam pertama sejak masuk Shubuh/Ashar = dzikir setelah shalat tersebut, sesudahnya dzikir pagi/petang; waktu lain = dzikir setelah shalat terakhir. Halaman bacaan otomatis memilih shalat yang sama
 - Bekerja **offline** — konten dibundel di dalam aplikasi
 
 ## Panduan UI

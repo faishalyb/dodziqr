@@ -14,12 +14,11 @@ import java.util.Locale
 enum class WaktuHari(
     val nama: String,
     val rentang: String,
-    val saran: Kategori,
 ) {
-    PAGI("Pagi", "04.00 – 10.59", Kategori.PAGI),
-    SIANG("Siang", "11.00 – 14.59", Kategori.SETELAH_SHALAT),
-    PETANG("Petang", "15.00 – 17.59", Kategori.PETANG),
-    MALAM("Malam", "18.00 – 03.59", Kategori.SETELAH_SHALAT);
+    PAGI("Pagi", "04.00 – 10.59"),
+    SIANG("Siang", "11.00 – 14.59"),
+    PETANG("Petang", "15.00 – 17.59"),
+    MALAM("Malam", "18.00 – 03.59");
 
     companion object {
         fun dariJam(jam: Int): WaktuHari = when (jam) {
@@ -52,6 +51,42 @@ fun WaktuHari.rentang(jadwal: JadwalHarian?): String {
         WaktuHari.SIANG -> "Dzuhur ${formatMenit(jadwal.dzuhur)} – Ashar ${formatMenit(jadwal.ashar)}"
         WaktuHari.PETANG -> "Ashar ${formatMenit(jadwal.ashar)} – Maghrib ${formatMenit(jadwal.maghrib)}"
         WaktuHari.MALAM -> "Maghrib ${formatMenit(jadwal.maghrib)} – Subuh ${formatMenit(jadwal.subuh)}"
+    }
+}
+
+/** Bacaan yang disarankan sekarang; [shalat] terisi bila sarannya dzikir setelah shalat. */
+data class SaranBacaan(val kategori: Kategori, val shalat: WaktuShalat? = null) {
+    /** Mis. "Dzikir Setelah Shalat Shubuh" atau "Dzikir Pagi". */
+    val judul: String
+        get() = if (shalat != null) "Dzikir Setelah Shalat ${shalat.nama}" else kategori.judul
+}
+
+/** Lama (menit) sejak masuk waktu Shubuh/Ashar yang masih disarankan dzikir setelah shalat. */
+const val MENIT_DZIKIR_SETELAH_SHALAT = 60
+
+/**
+ * Saran bacaan mengikuti jadwal shalat:
+ * - 1 jam pertama sejak masuk Shubuh -> dzikir setelah shalat Shubuh, sesudahnya (sampai Dzuhur) dzikir pagi
+ * - 1 jam pertama sejak masuk Ashar -> dzikir setelah shalat Ashar, sesudahnya (sampai Maghrib) dzikir petang
+ * - waktu lain -> dzikir setelah shalat terakhir (Dzuhur, Maghrib, Isya; sebelum Shubuh = Isya)
+ * Tanpa jadwal, waktu masuk shalat diperkirakan per jam ([tebakShalatTerakhir]).
+ */
+fun saranBacaan(jadwal: JadwalHarian?, menit: Int): SaranBacaan {
+    val shalat = tebakShalatTerakhir(jadwal, menit)
+    val sejakMasuk = if (jadwal != null) {
+        menit - jadwal.waktu(shalat)
+    } else {
+        when (shalat) {
+            WaktuShalat.SHUBUH -> menit - 4 * 60
+            WaktuShalat.ASHAR -> menit - 15 * 60
+            else -> 0
+        }
+    }
+    val lewat = sejakMasuk >= MENIT_DZIKIR_SETELAH_SHALAT
+    return when {
+        shalat == WaktuShalat.SHUBUH && lewat -> SaranBacaan(Kategori.PAGI)
+        shalat == WaktuShalat.ASHAR && lewat -> SaranBacaan(Kategori.PETANG)
+        else -> SaranBacaan(Kategori.SETELAH_SHALAT, shalat)
     }
 }
 
