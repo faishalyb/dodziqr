@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.faishalyb.dodziqr.data.Lencana
 import com.faishalyb.dodziqr.data.Sesi
@@ -53,7 +54,12 @@ import com.faishalyb.dodziqr.ui.theme.angka
 import java.util.Calendar
 
 @Composable
-fun AchieveScreen(sesi: List<Sesi>, onMulai: () -> Unit, modifier: Modifier = Modifier) {
+fun AchieveScreen(
+    sesi: List<Sesi>,
+    onMulai: () -> Unit,
+    modifier: Modifier = Modifier,
+    ruangBawah: Dp = 0.dp,
+) {
     val sekarang by rememberSekarang()
     val hariIni = tanggalKey(sekarang)
     val stat = Statistik.hitung(sesi, hariIni)
@@ -61,7 +67,7 @@ fun AchieveScreen(sesi: List<Sesi>, onMulai: () -> Unit, modifier: Modifier = Mo
 
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(start = JarakLayar, end = JarakLayar, top = 24.dp, bottom = 32.dp),
+        contentPadding = PaddingValues(start = JarakLayar, end = JarakLayar, top = 24.dp, bottom = 32.dp + ruangBawah),
         verticalArrangement = Arrangement.spacedBy(JarakLayar),
     ) {
         item {

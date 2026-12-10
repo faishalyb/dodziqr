@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import com.faishalyb.dodziqr.ui.theme.DzikirGreen
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.faishalyb.dodziqr.data.DzikirDokumen
 import com.faishalyb.dodziqr.data.DzikirRepository
@@ -82,6 +83,7 @@ fun HomeScreen(
     onPengaturan: () -> Unit,
     onBaca: (Kategori) -> Unit,
     modifier: Modifier = Modifier,
+    ruangBawah: Dp = 0.dp,
 ) {
     val sekarang by rememberSekarang()
     val menit = menitDariCalendar(sekarang)
@@ -96,7 +98,7 @@ fun HomeScreen(
 
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(start = JarakLayar, end = JarakLayar, top = 24.dp, bottom = 32.dp),
+        contentPadding = PaddingValues(start = JarakLayar, end = JarakLayar, top = 24.dp, bottom = 32.dp + ruangBawah),
         verticalArrangement = Arrangement.spacedBy(JarakLayar),
     ) {
         item { Header(formatTanggal(sekarang.time), onPengaturan) }

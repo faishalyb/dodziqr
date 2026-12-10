@@ -11,7 +11,22 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Column
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -19,12 +34,8 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -38,13 +49,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.faishalyb.dodziqr.data.DzikirRepository
 import com.faishalyb.dodziqr.data.Kategori
 import com.faishalyb.dodziqr.data.ProgressRepository
 import com.faishalyb.dodziqr.data.jadwal.JadwalRepository
+import com.faishalyb.dodziqr.ui.components.temaGelap
 import com.faishalyb.dodziqr.ui.home.PengaturanSheet
 import com.faishalyb.dodziqr.ui.home.PilihKotaSheet
 import com.faishalyb.dodziqr.ui.achieve.AchieveScreen
@@ -171,25 +189,11 @@ private fun MainScaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbar) },
-        bottomBar = { Column {
-            HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
-                Tab.entries.forEach {
-                    val selected = it == tab
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = { onTab(it) },
-                        icon = { Icon(if (selected) it.selected else it.unselected, contentDescription = null) },
-                        label = { Text(it.label) },
-                        colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                        ),
-                    )
-                }
-            }
-        } },
+        bottomBar = { NavigasiMelayang(tab, onTab) },
     ) { padding ->
-        val modifier = Modifier.padding(padding)
+        // Konten tetap bergulir di belakang navigasi melayang; ruang bawah cukup untuk item terakhir.
+        val modifier = Modifier.padding(top = padding.calculateTopPadding())
+        val ruangBawah = padding.calculateBottomPadding()
         when (tab) {
             Tab.HOME -> HomeScreen(
                 dzikirRepository = dzikirRepository,
@@ -210,12 +214,63 @@ private fun MainScaffold(
                     }
                 },
                 modifier = modifier,
+                ruangBawah = ruangBawah,
             )
             Tab.ACHIEVE -> AchieveScreen(
                 sesi = sesi,
                 onMulai = { onTab(Tab.HOME) },
                 modifier = modifier,
+                ruangBawah = ruangBawah,
             )
+        }
+    }
+}
+
+/** Navigasi bawah berbentuk pil yang melayang di atas konten. */
+@Composable
+private fun NavigasiMelayang(tab: Tab, onTab: (Tab) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    val bayangan = (if (temaGelap()) Color.Black else c.primary).copy(alpha = 0.3f)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            // Pudaran ke warna latar agar konten yang bergulir di bawah pil tidak ramai.
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.5f to c.background.copy(alpha = 0.85f), 1f to c.background))
+            .navigationBarsPadding()
+            .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            Modifier
+                .widthIn(max = 400.dp)
+                .fillMaxWidth()
+                .shadow(16.dp, CircleShape, ambientColor = bayangan, spotColor = bayangan)
+                .clip(CircleShape)
+                .background(c.surface)
+                .border(1.dp, c.outlineVariant, CircleShape)
+                .selectableGroup()
+                .padding(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Tab.entries.forEach { t ->
+                val dipilih = t == tab
+                val latar by animateColorAsState(if (dipilih) c.primaryContainer else Color.Transparent, label = "latar")
+                val isi by animateColorAsState(if (dipilih) c.onPrimaryContainer else c.onSurfaceVariant, label = "isi")
+                Row(
+                    Modifier
+                        .weight(1f)
+                        .height(52.dp)
+                        .clip(CircleShape)
+                        .background(latar)
+                        .selectable(selected = dipilih, onClick = { onTab(t) }, role = Role.Tab),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(if (dipilih) t.selected else t.unselected, contentDescription = null, tint = isi, modifier = Modifier.size(22.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(t.label, style = MaterialTheme.typography.labelMedium, color = isi)
+                }
+            }
         }
     }
 }
