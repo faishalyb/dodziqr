@@ -15,8 +15,10 @@ Aplikasi sunnah Islam (Android) untuk membaca **dzikir setelah shalat fardhu**, 
 |------|-----|
 | `docs/dzikir-setelah-shalat-fardhu.html` | Dzikir setelah shalat fardhu — sumber utama untuk ekstraksi teks (lebih mudah di-parse daripada PDF) |
 | `docs/dzikir-setelah-shalat-fardhu.pdf` | Versi PDF dari dokumen yang sama, untuk rujukan visual |
+| `docs/dzikir-pagi.html` | Dzikir pagi (hlm. 47–71, 19 dzikir + Keutamaan Shalat Isyraq) — sumber ekstraksi |
+| `docs/dzikir-pagi.pdf` | Versi PDF dzikir pagi |
 
-Dokumen disalin dari buku *Dzikir Pagi Petang dan Sesudah Shalat Fardhu*. Dokumen dzikir pagi dan petang belum ada — tambahkan ke `docs/` dengan pola nama `dzikir-pagi.*` dan `dzikir-petang.*`.
+Dokumen disalin dari buku *Dzikir Pagi Petang dan Sesudah Shalat Fardhu*. Dokumen dzikir petang belum ada — tambahkan ke `docs/` dengan pola nama `dzikir-petang.*`.
 
 Struktur tiap bacaan di dokumen (gunakan sebagai model data):
 - nomor urut
