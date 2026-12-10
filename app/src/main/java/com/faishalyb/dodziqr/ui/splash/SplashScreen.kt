@@ -26,7 +26,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.faishalyb.dodziqr.ui.components.LogoPlaceholder
+import com.faishalyb.dodziqr.ui.components.Logo
 import com.faishalyb.dodziqr.ui.theme.DzikirGreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -56,7 +56,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            LogoPlaceholder(Modifier.scale(logoScale.value), size = 112.dp)
+            Logo(Modifier.scale(logoScale.value), size = 112.dp)
             Spacer(Modifier.height(24.dp))
             Text(
                 "Dodziqr",
