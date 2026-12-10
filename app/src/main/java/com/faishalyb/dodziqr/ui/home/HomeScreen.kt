@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -168,7 +169,8 @@ private fun SorotWaktu(
     onBaca: () -> Unit,
 ) {
     val sorot = warnaSorot()
-    val onPrimary = sorot.isi
+    // Latar kartu ini selalu hijau tua (warna tanah ilustrasi), jadi teksnya putih di tema apa pun.
+    val onPrimary = Color.White
     val gelap = temaGelap()
     val tanah by animateColorAsState(waktu.warnaTanah(gelap), tween(800), label = "tanah")
     KartuSorot(
@@ -242,7 +244,7 @@ private fun SorotWaktu(
 /** Empat periode hari dalam satu garis; periode aktif paling terang. */
 @Composable
 private fun PeriodeBar(aktif: WaktuHari) {
-    val onPrimary = warnaSorot().isi
+    val onPrimary = Color.White
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         WaktuHari.entries.forEach { w ->
             val ini = w == aktif
