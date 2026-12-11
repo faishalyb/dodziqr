@@ -63,6 +63,16 @@ Kode di `app/src/main/java/com/faishalyb/dodziqr/data/jadwal/`. Urutan sumber (`
 
 Kota otomatis: GPS (izin lokasi perkiraan) → Geocoder → `PencocokKota` ke daftar MyQuran; pengguna juga bisa memilih kota manual. Periode: Pagi = Subuh–Dzuhur, Siang = Dzuhur–Ashar, Petang = Ashar–Maghrib, Malam = Maghrib–Subuh.
 
+## Pengingat shalat
+
+Kode di `data/pengingat/`. Notifikasi lokal **10 menit sebelum** masuk waktu tiap shalat fardhu (`MENIT_SEBELUM_SHALAT`), mati secara default; dinyalakan dan dipilih per shalat di `PengaturanSheet` (ikon pengaturan Beranda).
+
+- Jadwal diambil **tanpa internet** lewat `JadwalRepository.jadwalOffline(tanggal)`: Kemenag tersimpan → hitungan Adhan dari koordinat terakhir → tidak ada pengingat (perkiraan jam tidak dipakai). Lokasi tidak dipantau di latar; jadwal mengikuti lokasi/kota terakhir saat aplikasi dibuka. Jadwal Kemenag bulan depan diunduh sejak sepekan sebelum ganti bulan
+- `PenjadwalPengingat` memasang **satu alarm** (pengingat terdekat, logika murni `pengingatShalatBerikutnya` + `PengingatTest`); `PengingatReceiver` menampilkan notifikasi lalu memasang alarm berikutnya. Dipasang ulang saat jadwal/kota/pengaturan berubah (`DodziqrApplication`), setelah boot, update aplikasi, ubah jam/zona waktu, dan izin alarm tepat waktu diberikan
+- Alarm tepat waktu (`setExactAndAllowWhileIdle`) bila izin `SCHEDULE_EXACT_ALARM` diberikan pengguna; jika tidak, `setWindow` 10 menit (bisa terlambat). Jangan pakai `USE_EXACT_ALARM` (dibatasi kebijakan Play)
+- Teks notifikasi tanpa teks Arab; suara bawaan sistem (bukan adzan); Dzuhur hari Jumat disebut "shalat Jumat"
+- Uji di emulator: `adb shell cmd alarm set-time <ms>` untuk memajukan jam, `adb shell dumpsys alarm | grep PENGINGAT` untuk melihat alarm terpasang
+
 ## Arah kiblat
 
 Kode di `data/kiblat/Kiblat.kt` (rumus arah lingkaran besar ke Ka'bah 21.422487, 39.826206; ada unit test) dan `ui/kiblat/` (`KiblatScreen`, `rememberKompas`). Kompas memakai sensor rotation vector (cadangan: akselerometer + magnetometer), dikoreksi ke utara sejati dengan deklinasi `GeomagneticField`; sensor tidak butuh izin runtime, cukup `uses-feature` opsional di manifest. Lokasi memakai izin lokasi perkiraan yang sama dengan jadwal shalat (`JadwalRepository.koordinatKiblat()`). Dianggap menghadap kiblat bila selisih ≤ 3°. Fitur ini harus jalan offline: tampilkan koordinat (bukan nama kota hasil Geocoder yang butuh internet); `LokasiProvider.lokasiTerkini()` mencoba penyedia jaringan lalu GPS.

@@ -36,7 +36,13 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
             MyApplicationTheme(darkTheme = gelap) {
-                DodziqrApp(app.dzikirRepository, app.progressRepository, app.jadwalRepository)
+                DodziqrApp(
+                    app.dzikirRepository,
+                    app.progressRepository,
+                    app.jadwalRepository,
+                    app.pengingatRepository,
+                    app.penjadwalPengingat,
+                )
             }
         }
     }

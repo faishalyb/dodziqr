@@ -80,6 +80,17 @@ object Ikon {
         }
     }
 
+    val Lonceng: ImageVector by lazy {
+        garis("Lonceng") {
+            moveTo(6f, 16.5f); lineTo(6f, 11f)
+            arcTo(6f, 6f, 0f, false, true, 18f, 11f)
+            lineTo(18f, 16.5f); lineTo(19.5f, 18f); lineTo(4.5f, 18f); lineTo(6f, 16.5f)
+            moveTo(10f, 20.5f)
+            arcTo(2f, 2f, 0f, false, false, 14f, 20.5f)
+            moveTo(12f, 3f); lineTo(12f, 5f)
+        }
+    }
+
     val Masjid: ImageVector by lazy {
         garis("Masjid") {
             moveTo(5f, 20f); lineTo(5f, 13f)

@@ -44,6 +44,9 @@ data class JadwalInfo(
     val lokasi: String?,
 )
 
+/** Jadwal satu tanggal beserta nama lokasinya (jika diketahui). */
+data class JadwalLokal(val jadwal: JadwalHarian, val lokasi: String?)
+
 data class JadwalState(
     val info: JadwalInfo? = null,
     val memuat: Boolean = false,

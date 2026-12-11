@@ -90,6 +90,10 @@ import com.faishalyb.dodziqr.ui.components.temaGelap
 import com.faishalyb.dodziqr.ui.kiblat.KiblatScreen
 import com.faishalyb.dodziqr.ui.theme.DzikirGreen
 import com.faishalyb.dodziqr.ui.home.PengaturanSheet
+import com.faishalyb.dodziqr.ui.home.PengingatUi
+import com.faishalyb.dodziqr.data.pengingat.PengingatRepository
+import com.faishalyb.dodziqr.data.pengingat.PenjadwalPengingat
+import kotlinx.coroutines.Dispatchers
 import com.faishalyb.dodziqr.ui.home.PilihKotaSheet
 import com.faishalyb.dodziqr.ui.achieve.AchieveScreen
 import com.faishalyb.dodziqr.ui.home.HomeScreen
@@ -114,6 +118,8 @@ fun DodziqrApp(
     dzikirRepository: DzikirRepository,
     progressRepository: ProgressRepository,
     jadwalRepository: JadwalRepository,
+    pengingatRepository: PengingatRepository,
+    penjadwalPengingat: PenjadwalPengingat,
 ) {
     var splashSelesai by rememberSaveable { mutableStateOf(false) }
     var bacaId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -148,6 +154,8 @@ fun DodziqrApp(
                 dzikirRepository = dzikirRepository,
                 progressRepository = progressRepository,
                 jadwalRepository = jadwalRepository,
+                pengingatRepository = pengingatRepository,
+                penjadwalPengingat = penjadwalPengingat,
                 onBaca = { bacaId = it.id },
                 onKiblat = { bukaKiblat = true },
             )
@@ -182,6 +190,8 @@ private fun MainScaffold(
     dzikirRepository: DzikirRepository,
     progressRepository: ProgressRepository,
     jadwalRepository: JadwalRepository,
+    pengingatRepository: PengingatRepository,
+    penjadwalPengingat: PenjadwalPengingat,
     onBaca: (Kategori) -> Unit,
     onKiblat: () -> Unit,
 ) {
@@ -204,9 +214,20 @@ private fun MainScaffold(
     val mintaIzin = { izinLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }
 
     if (tampilPengaturan) {
+        val pengaturanPengingat by pengingatRepository.pengaturan.collectAsState()
+        val pengingatBerikutnya by penjadwalPengingat.berikutnya.collectAsState()
         PengaturanSheet(
             tema = tema,
             onPilihTema = progressRepository::setTema,
+            pengingat = PengingatUi(
+                pengaturan = pengaturanPengingat,
+                berikutnya = pengingatBerikutnya,
+                jadwalHariIni = jadwal.info?.hariIni,
+                bisaTepatWaktu = penjadwalPengingat::bisaTepatWaktu,
+                onAktif = pengingatRepository::setAktif,
+                onShalat = pengingatRepository::setShalat,
+                onPeriksaUlang = { scope.launch(Dispatchers.Default) { penjadwalPengingat.jadwalkan() } },
+            ),
             onDismiss = { tampilPengaturan = false },
         )
     }

@@ -7,6 +7,13 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- Pengingat shalat: notifikasi lokal 10 menit sebelum waktu masuk. Alarm tepat waktu
+         diizinkan pengguna lewat pengaturan sistem (bukan USE_EXACT_ALARM, yang dibatasi Play);
+         tanpa izin itu pengingat tetap jalan dengan alarm biasa. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Arah kiblat: kompas memakai sensor magnet & gerak (tanpa izin runtime). Opsional:
          perangkat tanpa kompas tetap bisa memasang aplikasi dan melihat derajat kiblat. -->
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
@@ -33,6 +40,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Alarm pengingat memakai intent eksplisit; siaran di bawah dikirim sistem. -->
+        <receiver
+            android:name=".data.pengingat.PengingatReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

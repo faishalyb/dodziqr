@@ -157,7 +157,7 @@ private fun Header(tanggal: String, onPengaturan: () -> Unit) {
         IconButton(onClick = onPengaturan) {
             Icon(
                 Icons.Outlined.Settings,
-                contentDescription = "Pengaturan tampilan",
+                contentDescription = "Pengaturan",
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

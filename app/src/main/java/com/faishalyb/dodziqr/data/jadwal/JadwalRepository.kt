@@ -89,6 +89,19 @@ class JadwalRepository(
         return koordinatTersimpan()
     }
 
+    /**
+     * Jadwal untuk [tanggal] ("yyyy-MM-dd") tanpa internet dan tanpa membaca GPS, untuk
+     * pengingat yang berjalan di latar: jadwal Kemenag tersimpan, jika tidak ada dihitung
+     * dari koordinat terakhir. null jika belum pernah ada lokasi/kota.
+     */
+    fun jadwalOffline(tanggal: String): JadwalLokal? {
+        val kota = kotaManual() ?: kotaOtomatisBerlaku(null)
+        if (kota != null) dariCache(kota, tanggal)?.let { return JadwalLokal(it, kota.namaTampil) }
+        val k = koordinatTersimpan() ?: return null
+        val j = KalkulatorJadwal.hitung(k, tanggal).takeIf { it.wajar } ?: return null
+        return JadwalLokal(j, namaWilayahUntuk(k))
+    }
+
     /** Daftar kab/kota MyQuran (tersimpan; diunduh jika belum ada). null jika offline & belum tersimpan. */
     suspend fun daftarKota(): List<KotaMyQuran>? = withContext(Dispatchers.IO) {
         val simpan = prefs.getString(KEY_DAFTAR_KOTA, null)?.let { MyQuranApi.decodeKota(it) }
@@ -184,6 +197,12 @@ class JadwalRepository(
                 if (besok.take(7) != hariIni.take(7)) unduhBulan(kota, besok)
                 jHari = dariCache(kota, hariIni)
                 jBesok = dariCache(kota, besok)
+            }
+            // Siapkan jadwal bulan depan sejak sepekan sebelum ganti bulan, agar pengingat
+            // shalat tetap memakai jadwal Kemenag walau awal bulan nanti sedang offline.
+            val sepekan = tanggalKey((cal.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, 7) })
+            if (online && sepekan.take(7) != hariIni.take(7) && dariCache(kota, sepekan) == null) {
+                unduhBulan(kota, sepekan)
             }
             if (jHari != null) return JadwalInfo(jHari, jBesok, SumberJadwal.KEMENAG, kota.namaTampil)
         }
